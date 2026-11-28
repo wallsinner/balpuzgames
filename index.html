@@ -5,3561 +5,2201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Balpuz Games</title>
 <style>
-
   :root {
-
     --primary: #ff4757;
-
     --secondary: #2ed573;
-
     --accent: #ffa502;
-
     --bg-dark: #090d16;
-
     --bg-card: #1e293b;
-
     --text-light: #f8fafc;
-
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
-
   body { background: radial-gradient(circle at top, #1e293b, #090d16); color: var(--text-light); overflow-x: hidden; min-height: 100vh; }
 
-
-
   header {
-
     background: linear-gradient(90deg, #e11d48, #db2777, #f59e0b);
-
     padding: 15px 30px;
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
     box-shadow: 0 8px 25px rgba(225, 29, 72, 0.35);
-
     border-bottom: 2px solid rgba(255,255,255,0.2);
-
   }
-
   .logo { font-size: 28px; font-weight: 900; letter-spacing: 1px; text-shadow: 2px 3px 0px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 10px; }
-
   .logo span { background: #fff; color: #e11d48; padding: 2px 9px; border-radius: 8px; font-size: 19px; box-shadow: 0 3px 8px rgba(0,0,0,0.3); }
 
-
-
   #main-menu { max-width: 1240px; margin: 22px auto; padding: 0 20px; }
-
   .section-title { font-size: 21px; margin-bottom: 14px; border-left: 5px solid var(--accent); padding-left: 12px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
 
-
-
   .games-grid {
-
     display: grid;
-
     grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-
     gap: 16px;
-
     margin-bottom: 24px;
-
   }
-
   .game-card {
-
     background: linear-gradient(145deg, #1e293b, #0f172a);
-
     border-radius: 16px;
-
     padding: 16px;
-
     text-align: center;
-
     cursor: pointer;
-
     transition: all 0.22s ease;
-
     border: 2px solid rgba(255,255,255,0.08);
-
     box-shadow: 0 8px 18px rgba(0,0,0,0.4);
-
   }
-
   .game-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.3); box-shadow: 0 12px 24px rgba(0,0,0,0.6); }
-
   .game-card.selected { border-color: var(--secondary); background: linear-gradient(145deg, #064e3b, #0f172a); box-shadow: 0 0 22px rgba(46, 213, 115, 0.35); }
-
   .game-icon { font-size: 46px; margin-bottom: 10px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
-
   .game-title { font-size: 17px; font-weight: bold; margin-bottom: 6px; }
-
   .game-badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 12px; background: rgba(255,255,255,0.12); color: #e2e8f0; }
 
-
-
   .platform-bar {
-
     display: flex;
-
     justify-content: center;
-
     gap: 15px;
-
     margin-bottom: 22px;
-
     flex-wrap: wrap;
-
   }
-
   .plat-btn {
-
     background: #1e293b;
-
     color: white;
-
     border: 2px solid #475569;
-
     padding: 12px 26px;
-
     border-radius: 14px;
-
     font-size: 16px;
-
     font-weight: bold;
-
     cursor: pointer;
-
     transition: 0.2s;
-
     box-shadow: 0 5px 12px rgba(0,0,0,0.35);
-
   }
-
   .plat-btn.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.18); color: #fbbf24; box-shadow: 0 0 18px rgba(245, 158, 11, 0.3); }
 
-
-
   .info-panel {
-
     background: linear-gradient(180deg, #1e293b, #111827);
-
     border-radius: 18px;
-
     padding: 22px;
-
     text-align: center;
-
     max-width: 740px;
-
     margin: 0 auto 30px auto;
-
     border: 1px solid rgba(255,255,255,0.15);
-
     box-shadow: 0 12px 30px rgba(0,0,0,0.55);
-
   }
-
   #game-desc { font-size: 15px; color: #cbd5e1; margin-bottom: 20px; line-height: 1.55; min-height: 48px; }
-
   #start-btn {
-
     background: linear-gradient(135deg, #10b981, #34d399);
-
     color: #06281e;
-
     border: none;
-
     padding: 15px 52px;
-
     font-size: 21px;
-
     font-weight: 900;
-
     border-radius: 50px;
-
     cursor: pointer;
-
     box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
-
     transition: 0.2s;
-
   }
-
   #start-btn:hover { transform: scale(1.05); filter: brightness(1.08); }
 
-
-
   #game-container {
-
     display: none;
-
     position: fixed;
-
     top: 0; left: 0; width: 100vw; height: 100vh;
-
     background: #090d16;
-
     z-index: 1000;
-
     flex-direction: column;
-
   }
-
   .game-top-bar {
-
     background: #1e293b;
-
     padding: 10px 20px;
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
     height: 56px;
-
     border-bottom: 1px solid rgba(255,255,255,0.1);
-
   }
-
   .exit-btn {
-
     background: linear-gradient(135deg, #ef4444, #dc2626);
-
     color: white; border: none; padding: 8px 16px;
-
     border-radius: 8px; font-weight: bold; cursor: pointer;
-
     box-shadow: 0 3px 10px rgba(239,68,68,0.4);
-
   }
-
   #game-stage {
-
     flex: 1;
-
     position: relative;
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
     overflow: hidden;
-
     background: radial-gradient(circle, #1e293b, #090d16);
-
   }
-
   canvas {
-
     background: #fff;
-
     max-width: 100%;
-
     max-height: 100%;
-
     border-radius: 10px;
-
     box-shadow: 0 12px 35px rgba(0,0,0,0.85);
-
   }
-
-
 
   #virtual-controls {
-
     display: none;
-
     position: absolute;
-
     bottom: 16px; left: 0; width: 100%;
-
     padding: 0 20px;
-
     justify-content: space-between;
-
     pointer-events: none;
-
     z-index: 1010;
-
   }
-
   .v-btn-group { display: flex; gap: 12px; pointer-events: auto; }
-
   .v-btn {
-
     width: 62px; height: 62px;
-
     background: rgba(15, 23, 42, 0.72);
-
     border: 2px solid rgba(255,255,255,0.65);
-
     border-radius: 50%;
-
     color: white; font-size: 18px; font-weight: bold;
-
     display: flex; justify-content: center; align-items: center;
-
     backdrop-filter: blur(6px);
-
     box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-
     touch-action: manipulation;
-
   }
-
   .v-btn:active { background: rgba(255,255,255,0.35); transform: scale(0.95); }
 
-
-
   #html-game-ui {
-
     width: 100%; height: 100%;
-
     overflow-y: auto;
-
     padding: 16px;
-
     display: none;
-
   }
-
-
 
   .barbie-layout { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; align-items: flex-start; height: 100%; }
-
   .barbie-stage {
-
     background: linear-gradient(160deg, #fbcfe8, #fde68a, #f9a8d4);
-
     border-radius: 24px;
-
     padding: 20px 26px;
-
     text-align: center;
-
     min-width: 310px;
-
     position: relative;
-
     box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 25px rgba(255,255,255,0.6);
-
     border: 3px solid rgba(255,255,255,0.7);
-
   }
-
   .barbie-controls {
-
     background: linear-gradient(180deg, #1e293b, #0f172a);
-
     padding: 18px;
-
     border-radius: 18px;
-
-    max-width: 480px;
-
+    max-width: 510px;
     width: 100%;
-
     border: 1px solid rgba(255,255,255,0.15);
-
     box-shadow: 0 12px 28px rgba(0,0,0,0.55);
-
   }
-
   .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-
   .cat-btn { background: #334155; color: white; border: none; padding: 7px 11px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: bold; transition: 0.15s; }
-
   .cat-btn.active { background: linear-gradient(135deg, #ec4899, #e11d48); box-shadow: 0 3px 10px rgba(236,72,153,0.4); }
-
-  .opt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-
+  .opt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 14px; }
   .opt-item {
-
-    background: #0f172a; padding: 10px; border-radius: 10px;
-
+    background: #0f172a; padding: 9px; border-radius: 12px;
     cursor: pointer; text-align: center; border: 2px solid #334155;
-
     font-size: 12px; font-weight: 600; transition: 0.15s;
-
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
   }
-
   .opt-item:hover { border-color: #fbbf24; transform: translateY(-2px); }
-
   .opt-item.selected-opt { border-color: #34d399; background: #064e3b; }
 
-
-
   .card-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 620px; margin: 15px auto; }
-
   .mem-card {
-
     aspect-ratio: 1;
-
     background: linear-gradient(145deg, #4f46e5, #7c3aed);
-
     border-radius: 12px;
-
     display: flex; justify-content: center; align-items: center;
-
     font-size: 32px; cursor: pointer; color: transparent; transition: 0.2s;
-
     border: 2px solid rgba(255,255,255,0.45);
-
     box-shadow: 0 6px 14px rgba(0,0,0,0.45);
-
   }
-
   .mem-card.flipped, .mem-card.matched {
-
     background: linear-gradient(145deg, #ffffff, #e2e8f0);
-
     color: #0f172a; transform: scale(1.02);
-
     box-shadow: 0 6px 16px rgba(255,255,255,0.25);
-
   }
-
   .mem-card.matched { border-color: #10b981; }
-
   .mem-card.tv-cursor { outline: 4px solid #fbbf24; transform: scale(1.06); }
 
-
-
   .action-btn {
-
     background: linear-gradient(135deg, #10b981, #059669);
-
     color: #fff; border: none; padding: 11px 20px; border-radius: 10px;
-
     font-weight: bold; cursor: pointer; margin: 5px; font-size: 14px;
-
     box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
-
     transition: 0.15s;
-
   }
-
   .action-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
-
   .action-btn:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; box-shadow: none; }
-
 </style>
-
 </head>
-
 <body>
 
-
-
 <header>
-
   <div class="logo">🎮 BALPUZ <span>GAMES</span></div>
-
   <div style="font-size: 13px; font-weight: bold; background: rgba(0,0,0,0.25); padding: 6px 12px; border-radius: 20px;">✨ PC • Mobil • TV</div>
-
 </header>
 
-
-
 <div id="main-menu">
-
   <h2 class="section-title">1. Oyun Seçin</h2>
-
   <div class="games-grid" id="games-list"></div>
 
-
-
   <h2 class="section-title">2. Cihazınızı Seçin</h2>
-
   <div class="platform-bar">
-
     <button class="plat-btn active" onclick="selectPlatform('pc', this)">💻 PC (Klavye/Fare)</button>
-
     <button class="plat-btn" onclick="selectPlatform('mobile', this)">📱 Mobil (Dokunmatik)</button>
-
     <button class="plat-btn" onclick="selectPlatform('tv', this)">📺 TV (Rakam Tuşları)</button>
-
   </div>
-
-
 
   <div class="info-panel">
-
     <h3 id="selected-game-title" style="color: #fbbf24; margin-bottom: 8px; font-size: 20px;">Oyun Seçilmedi</h3>
-
     <p id="game-desc">Yukarıdan bir oyun seçerek açıklamasını görebilirsiniz.</p>
-
     <button id="start-btn" onclick="launchGame()">OYUNA BAŞLA ▶</button>
-
   </div>
-
 </div>
-
-
 
 <div id="game-container">
-
   <div class="game-top-bar">
-
     <div id="active-game-header" style="font-weight: bold; font-size: 18px;">Oyun Adı</div>
-
     <div id="tv-hint" style="font-size: 12px; color: #fbbf24; font-weight: 600;"></div>
-
     <button class="exit-btn" onclick="exitGame()">✖ Çıkış</button>
-
   </div>
-
   <div id="game-stage">
-
     <canvas id="gameCanvas" width="800" height="500"></canvas>
-
     <div id="html-game-ui"></div>
-
     <div id="virtual-controls"></div>
-
   </div>
-
 </div>
 
-
-
 <script>
-
 const gamesData = [
-
   {
-
     id: 1, title: "Barbie Moda Yarışması", icon: "👗", players: "3 Kişilik",
-
-    desc: "3 oyunculu moda yarışması! Sırayla karakterinizin saç, göz, üst, alt, ayakkabı, takı ve çantasını seçin. 3 sert jüri renk ve stil uyumuna göre 10 üzerinden puan verecek!",
-
-    tvHint: "TV Kontrol: 1-7 Kategori, 8-9 Seçim, 0 Sonraki Oyuncu"
-
+    desc: "3 oyunculu moda yarışması! Sırayla karakterinizin saç, göz, üst, elbise, alt, ayakkabı, takı ve çantasını seçin. 3 sert jüri renk ve stil uyumuna göre 10 üzerinden puan verecek!",
+    tvHint: "TV Kontrol: 1-8 Kategori, 9 Seçim Değiştir, 0 Sonraki Oyuncu"
   },
-
   {
-
     id: 2, title: "Hafıza Kartları", icon: "🃏", players: "3 Kişilik",
-
     desc: "20 kart ve 10 farklı sembol! 3 arkadaş sırayla eşleri bulmaya çalışır. Aynı 2 sembolü bulan 1 puan alır ve tekrar oynar. En çok puan alan kazanır!",
-
     tvHint: "TV Kontrol: 2,4,6,8 ile gez, 5 ile kartı aç"
-
   },
-
   {
-
     id: 3, title: "Arkadaşını Kurtar", icon: "🚓", players: "Tek Kişilik",
-
-    desc: "Yolda yürürken hırsız arkadaşını kaçırdı! Engelleri aş, polislere ve tuzaklara dikkat et, arabayı yakalayıp arkadaşını kurtar!",
-
-    tvHint: "TV Kontrol: 4 (Sol), 6 (Sağ), 2 (Zıpla)"
-
+    desc: "Yolda yürürken hırsız arkadaşını kaçırdı! Engeller ve karar seçenekleriyle ilerle, hırsızın arabasını yakalayıp arkadaşını kurtar!",
+    tvHint: "TV Kontrol: 4 (Sol), 6 (Sağ), 2 (Zıpla), 1/2 (Seçenek)"
   },
-
   {
-
     id: 4, title: "Balpuz Şehir Kurma", icon: "🏙️", players: "Tek Kişilik",
-
-    desc: "250 TL ile başla, yemyeşil alana evler dik! Her insan saniyede 5 TL kazandırır. Minik evlerden 100 kişilik dev gökdelenlere kadar şehrini büyüt!",
-
-    tvHint: "TV Kontrol: 1 (Minik Ev), 2 (Aile Evi), 3 (Apartman), 4 (Gökdelen)"
-
+    desc: "250 TL ve küçük bir alanla başla! Yeni arazi aç, yollar boyunca çakışmadan evler ve gökdelenler dik. Her insan saniyede 5 TL kazandırır!",
+    tvHint: "TV Kontrol: 1-4 Bina Dik, 5 Yeni Alan Aç"
   },
-
   {
-
     id: 6, title: "Çim Biçme Ustası", icon: "🌾", players: "Tek Kişilik",
-
-    desc: "Küçük bir orakla başla, dev tarladaki tüm çimleri biç! Kazandığın parayla daha büyük ve hızlı biçme makineleri satın al.",
-
-    tvHint: "TV Kontrol: 2 (Yukarı), 8 (Aşağı), 4 (Sol), 6 (Sağ), 5 (Geliştir)"
-
+    desc: "Küçük bir orakla başla, dev tarladaki tüm çimleri biç! Kazandığın parayla yeni aletler al; çim biçme ve kazanç dengesi giderek zorlaşır.",
+    tvHint: "TV Kontrol: 2 (Yukarı), 8 (Aşağı), 4 (Sol), 6 (Sağ), 5 (Alet Al)"
   },
-
   {
-
     id: 7, title: "Arena ve Halter Dövüşü", icon: "💪", players: "Tek Kişilik",
-
-    desc: "10 seviyeli halter salonunda 3 saniyelik antrenmanlarla güçlen! Arenada rakiplerini yen, güçlerine göre para kazan ve efsane ol!",
-
-    tvHint: "TV Kontrol: 1 (Antrenman Yap), 2 (Halter Yükselt), 5 (Arenada Savaş)"
-
+    desc: "10 seviyeli halter salonunda 3 saniyelik antrenmanlarla güçlen! Arenada rakiplerini yen, güçlerine göre para kazan ve zirveye çık!",
+    tvHint: "TV Kontrol: 1 (Antrenman), 2 (Halter Yükselt), 5 (Arenada Savaş)"
   },
-
   {
-
     id: 8, title: "Araba Yarışı", icon: "🏎️", players: "3 Kişilik",
-
-    desc: "3 arkadaş aynı ekranda yarışıyor! İlk 3 turu tamamlayan şampiyon olur. Hızlanmak için tuşlara seri bas!",
-
+    desc: "3 arkadaş aynı pistte yarışıyor! Tuşu bıraktığında araba hızı kademeli olarak azalır. İlk 3 turu tamamlayan şampiyon olur!",
     tvHint: "TV Kontrol: 1. Oyuncu [1] • 2. Oyuncu [9] • 3. Oyuncu [7]"
-
   },
-
   {
-
     id: 9, title: "Dinozor Koşusu", icon: "🦖", players: "Tek Kişilik",
-
-    desc: "İnternet kesildiğinde oynadığımız efsane dinozor oyununun gelişmiş hali! Kaktüslerin üzerinden atla, rekor kır!",
-
-    tvHint: "TV Kontrol: 1 veya 2 veya 5 ile Zıpla"
-
+    desc: "Ses efektli, ikili kaktüslü ve 10.000 puan final sonlu gelişmiş dinozor koşusu! Engelleri aş ve 10K hedefine ulaş!",
+    tvHint: "TV Kontrol: 1, 2 veya 5 ile Zıpla"
   },
-
   {
-
     id: 10, title: "Yeşil Işık Kırmızı Işık", icon: "🦑", players: "3 Kişilik",
-
-    desc: "Bebek arkasını döndüğünde (Yeşil Işık) koş, baktığında (Kırmızı Işık) dur! Hareket eden elenir. Bitiş çizgisini ilk geçen kazanır!",
-
+    desc: "Yeşil ışıkta koş, kırmızı ışıkta tamamen dur! Gerçekçi karakter animasyonlarıyla bitiş çizgisini ilk geçen kazanır!",
     tvHint: "TV Kontrol: 1. Oyuncu [1] • 2. Oyuncu [9] • 3. Oyuncu [7]"
-
   }
-
 ];
 
-
-
 let selectedGame = gamesData[0];
-
 let selectedPlatform = 'pc';
-
 let gameLoopId = null;
-
 let activeKeys = {};
 
+// Basit Web Audio Ses Motoru (Dinozor ve oyun efektleri için)
+let audioCtx = null;
+function playSoundEffect(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
 
+    if (type === 'jump') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(540, now + 0.12);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      osc.start(now); osc.stop(now + 0.13);
+    } else if (type === 'milestone') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now); osc.stop(now + 0.28);
+    } else if (type === 'hit') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.exponentialRampToValueAtTime(55, now + 0.25);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now); osc.stop(now + 0.26);
+    } else if (type === 'win10k') {
+      osc.type = 'sine';
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+      });
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+      osc.start(now); osc.stop(now + 0.55);
+    }
+  } catch (e) {}
+}
 
 const gamesListEl = document.getElementById('games-list');
-
 gamesData.forEach((g, idx) => {
-
   const card = document.createElement('div');
-
   card.className = 'game-card' + (idx === 0 ? ' selected' : '');
-
   card.innerHTML = `
-
     <div class="game-icon">${g.icon}</div>
-
     <div class="game-title">${g.title}</div>
-
     <div class="game-badge">${g.players}</div>
-
   `;
-
   card.onclick = () => {
-
     document.querySelectorAll('.game-card').forEach(c => c.classList.remove('selected'));
-
     card.classList.add('selected');
-
     selectedGame = g;
-
     updateInfoPanel();
-
   };
-
   gamesListEl.appendChild(card);
-
 });
-
-
 
 function selectPlatform(plat, btn) {
-
   selectedPlatform = plat;
-
   document.querySelectorAll('.plat-btn').forEach(b => b.classList.remove('active'));
-
   btn.classList.add('active');
-
   updateInfoPanel();
-
 }
-
-
 
 function updateInfoPanel() {
-
   document.getElementById('selected-game-title').innerText = `${selectedGame.icon} ${selectedGame.title} (${selectedGame.players})`;
-
   let platText = selectedPlatform === 'pc' ? '💻 PC Modu' : (selectedPlatform === 'mobile' ? '📱 Mobil Modu' : '📺 TV Kumanda Modu');
-
   document.getElementById('game-desc').innerHTML = `<strong>[${platText}]</strong><br>${selectedGame.desc}`;
-
 }
-
 updateInfoPanel();
 
-
-
 window.addEventListener('keydown', e => {
-
   activeKeys[e.key.toLowerCase()] = true;
-
   if (currentGameInstance && currentGameInstance.onKeyDown) {
-
     currentGameInstance.onKeyDown(e.key.toLowerCase());
-
   }
-
 });
-
 window.addEventListener('keyup', e => {
-
   activeKeys[e.key.toLowerCase()] = false;
-
 });
-
-
 
 let currentGameInstance = null;
 
-
+function clearAllLoops() {
+  if (gameLoopId) {
+    cancelAnimationFrame(gameLoopId);
+    gameLoopId = null;
+  }
+  if (currentGameInstance && currentGameInstance.cleanup) {
+    currentGameInstance.cleanup();
+  }
+  currentGameInstance = null;
+}
 
 function launchGame() {
-
+  clearAllLoops();
   document.getElementById('game-container').style.display = 'flex';
-
   document.getElementById('active-game-header').innerText = `${selectedGame.icon} ${selectedGame.title}`;
-
   document.getElementById('tv-hint').innerText = selectedPlatform === 'tv' ? selectedGame.tvHint : '';
-
   
-
   const canvas = document.getElementById('gameCanvas');
-
   const htmlUI = document.getElementById('html-game-ui');
-
   const vCtrl = document.getElementById('virtual-controls');
-
   
-
-  if (gameLoopId) cancelAnimationFrame(gameLoopId);
-
-  if (currentGameInstance && currentGameInstance.cleanup) currentGameInstance.cleanup();
-
-  currentGameInstance = null;
-
-
-
   canvas.style.display = 'none';
-
   htmlUI.style.display = 'none';
-
   htmlUI.innerHTML = '';
-
   vCtrl.style.display = 'none';
-
   vCtrl.innerHTML = '';
-
   activeKeys = {};
 
-
-
   switch(selectedGame.id) {
-
     case 1: initBarbieGame(htmlUI); break;
-
     case 2: initCardGame(htmlUI); break;
-
     case 3: initThiefGame(canvas, vCtrl); break;
-
     case 4: initCityGame(htmlUI); break;
-
     case 6: initMowingGame(canvas, vCtrl); break;
-
     case 7: initFightGame(htmlUI); break;
-
     case 8: initRacingGame(canvas, vCtrl); break;
-
     case 9: initDinoGame(canvas, vCtrl); break;
-
     case 10: initSquidGame(canvas, vCtrl); break;
-
   }
-
 }
-
-
 
 function exitGame() {
-
-  if (gameLoopId) cancelAnimationFrame(gameLoopId);
-
-  if (currentGameInstance && currentGameInstance.cleanup) currentGameInstance.cleanup();
-
-  currentGameInstance = null;
-
+  clearAllLoops();
   document.getElementById('game-container').style.display = 'none';
-
 }
-
-
 
 function setupMobileButtons(vCtrl, buttons) {
-
   if (selectedPlatform !== 'mobile') return;
-
   vCtrl.style.display = 'flex';
-
   const leftGrp = document.createElement('div');
-
   leftGrp.className = 'v-btn-group';
-
   const rightGrp = document.createElement('div');
-
   rightGrp.className = 'v-btn-group';
 
-
-
   buttons.forEach(b => {
-
     const btn = document.createElement('button');
-
     btn.className = 'v-btn';
-
     btn.innerText = b.label;
-
     const press = (e) => {
-
       e.preventDefault();
-
       activeKeys[b.key] = true;
-
       if (currentGameInstance && currentGameInstance.onKeyDown) currentGameInstance.onKeyDown(b.key);
-
     };
-
     const release = (e) => {
-
       e.preventDefault();
-
       activeKeys[b.key] = false;
-
     };
-
     btn.addEventListener('touchstart', press);
-
     btn.addEventListener('touchend', release);
-
     btn.addEventListener('mousedown', press);
-
     btn.addEventListener('mouseup', release);
-
     if (b.side === 'left') leftGrp.appendChild(btn);
-
     else rightGrp.appendChild(btn);
-
   });
-
   vCtrl.appendChild(leftGrp);
-
   vCtrl.appendChild(rightGrp);
-
 }
 
-
-
-// 1. BARBIE MODA YARIŞMASI
-
+// 1. BARBIE MODA YARIŞMASI (Saç/Kıyafet Minyatürleri + Üst ve Elbise Ayrı)
 function initBarbieGame(container) {
-
   container.style.display = 'block';
-
   const options = {
-
     hair: [
-
       { name: 'Sarı Uzun', color: '#facc15', shadow: '#ca8a04', highlight: '#fef08a', style: 'long' },
-
       { name: 'Kızıl Dalgalı', color: '#f43f5e', shadow: '#be123c', highlight: '#fda4af', style: 'wavy' },
-
       { name: 'Siyah Küt', color: '#1e293b', shadow: '#020617', highlight: '#64748b', style: 'bob' },
-
       { name: 'Pembe Prenses', color: '#f472b6', shadow: '#db2777', highlight: '#fbcfe8', style: 'long' },
-
       { name: 'Kahve Topuz', color: '#92400e', shadow: '#451a03', highlight: '#d97706', style: 'bun' },
-
       { name: 'Mavi Modern', color: '#38bdf8', shadow: '#0284c7', highlight: '#bae6fd', style: 'bob' }
-
     ],
-
     eyes: [
-
       { name: 'Safir Mavi', color: '#0284c7' },
-
       { name: 'Zümrüt Yeşil', color: '#059669' },
-
       { name: 'Bal Ela', color: '#b45309' },
-
       { name: 'Ametist Mor', color: '#7e22ce' }
-
     ],
-
     top: [
-
+      { name: 'Üst Yok (Elbise Giyecek)', color: 'transparent', type: 'none', theme: 'none' },
       { name: 'Pembe Tişört', color: '#ec4899', type: 'tshirt', theme: 'pink' },
-
       { name: 'Siyah Deri Ceket', color: '#1e293b', type: 'jacket', theme: 'dark' },
-
+      { name: 'Beyaz Şık Bluz', color: '#f8fafc', type: 'tshirt', theme: 'white' },
+      { name: 'Altın Bluz', color: '#eab308', type: 'tshirt', theme: 'gold' }
+    ],
+    dress: [
+      { name: 'Elbise Yok', color: 'transparent', type: 'none', theme: 'none' },
       { name: 'Altın Gece Elbisesi', color: '#eab308', type: 'dress', theme: 'gold' },
-
       { name: 'Kırmızı Balo Elbisesi', color: '#e11d48', type: 'dress', theme: 'red' },
-
-      { name: 'Beyaz Şık Bluz', color: '#f8fafc', type: 'tshirt', theme: 'white' }
-
+      { name: 'Pembe Prenses Elbisesi', color: '#f472b6', type: 'dress', theme: 'pink' }
     ],
-
     bottom: [
-
+      { name: 'Alt Yok', color: 'transparent', type: 'none', theme: 'none' },
       { name: 'Mavi Kot Pantolon', color: '#2563eb', type: 'pants', theme: 'casual' },
-
       { name: 'Siyah Mini Etek', color: '#1e293b', type: 'skirt', theme: 'dark' },
-
-      { name: 'Pembe Tül Etek', color: '#f472b6', type: 'skirt', theme: 'pink' },
-
-      { name: 'Elbise Uyumlu (Yok)', color: 'transparent', type: 'none', theme: 'dress' }
-
+      { name: 'Pembe Tül Etek', color: '#f472b6', type: 'skirt', theme: 'pink' }
     ],
-
     shoes: [
-
       { name: 'Pembe Topuklu', color: '#f43f5e', theme: 'pink' },
-
       { name: 'Siyah Bot', color: '#0f172a', theme: 'dark' },
-
       { name: 'Altın Sandalet', color: '#f59e0b', theme: 'gold' },
-
       { name: 'Beyaz Spor', color: '#ffffff', theme: 'white' }
-
     ],
-
     acc: [
-
       { name: 'Elmas Kolye', icon: '💎', theme: 'gold' },
-
       { name: 'Kraliçe Tacı', icon: '👑', theme: 'gold' },
-
       { name: 'Güneş Gözlüğü', icon: '🕶️', theme: 'dark' },
-
       { name: 'İnci Küpe/Toka', icon: '✨', theme: 'white' }
-
     ],
-
     bag: [
-
       { name: 'Çantasız', color: 'none', style: 'none', icon: '—', theme: 'none' },
-
-      { name: 'Pembe El Çantası', color: '#ec4899', style: 'handbag', icon: '👜', theme: 'pink' },
-
-      { name: 'Altın Zincir Çanta', color: '#eab308', style: 'crossbody', icon: '💛', theme: 'gold' },
-
-      { name: 'Siyah Deri Çanta', color: '#1e293b', style: 'handbag', icon: '🖤', theme: 'dark' },
-
-      { name: 'Kırmızı Omuz Çantası', color: '#e11d48', style: 'crossbody', icon: '❤️', theme: 'red' }
-
+      { name: 'Pembe El Çantası', color: '#ec4899', style: 'handbag', theme: 'pink' },
+      { name: 'Altın Zincir Çanta', color: '#eab308', style: 'crossbody', theme: 'gold' },
+      { name: 'Siyah Deri Çanta', color: '#1e293b', style: 'handbag', theme: 'dark' },
+      { name: 'Kırmızı Omuz Çantası', color: '#e11d48', style: 'crossbody', theme: 'red' }
     ]
-
   };
 
-
-
   let currentPlayer = 0;
-
   let activeCat = 'hair';
-
   let playersData = [
-
-    { name: '1. Oyuncu', hair: options.hair[0], eyes: options.eyes[0], top: options.top[0], bottom: options.bottom[0], shoes: options.shoes[0], acc: options.acc[0], bag: options.bag[1] },
-
-    { name: '2. Oyuncu', hair: options.hair[1], eyes: options.eyes[1], top: options.top[2], bottom: options.bottom[3], shoes: options.shoes[2], acc: options.acc[1], bag: options.bag[2] },
-
-    { name: '3. Oyuncu', hair: options.hair[2], eyes: options.eyes[2], top: options.top[1], bottom: options.bottom[1], shoes: options.shoes[1], acc: options.acc[2], bag: options.bag[3] }
-
+    { name: '1. Oyuncu', hair: options.hair[0], eyes: options.eyes[0], top: options.top[1], dress: options.dress[0], bottom: options.bottom[1], shoes: options.shoes[0], acc: options.acc[0], bag: options.bag[1] },
+    { name: '2. Oyuncu', hair: options.hair[1], eyes: options.eyes[1], top: options.top[0], dress: options.dress[1], bottom: options.bottom[0], shoes: options.shoes[2], acc: options.acc[1], bag: options.bag[2] },
+    { name: '3. Oyuncu', hair: options.hair[2], eyes: options.eyes[2], top: options.top[2], dress: options.dress[0], bottom: options.bottom[2], shoes: options.shoes[1], acc: options.acc[2], bag: options.bag[3] }
   ];
 
-
+  function renderOptionPreview(cat, item) {
+    if (cat === 'hair') {
+      return `
+        <svg width="46" height="40" viewBox="0 0 60 50">
+          ${item.style === 'long' ? `<path d="M12,18 Q6,36 12,46 L48,46 Q54,36 48,18 Z" fill="${item.shadow}"/>` : ''}
+          ${item.style === 'wavy' ? `<path d="M12,18 Q4,30 14,46 Q24,42 30,47 Q36,42 46,46 Q56,30 48,18 Z" fill="${item.shadow}"/>` : ''}
+          ${item.style === 'bob' ? `<path d="M14,16 Q10,32 16,38 L44,38 Q50,32 46,16 Z" fill="${item.shadow}"/>` : ''}
+          ${item.style === 'bun' ? `<circle cx="30" cy="10" r="8" fill="${item.color}"/>` : ''}
+          <ellipse cx="30" cy="24" rx="11" ry="12" fill="#fed7aa"/>
+          <path d="M18,22 Q19,10 30,10 Q41,10 42,22 Q36,16 30,19 Q24,16 18,22 Z" fill="${item.color}"/>
+        </svg>
+      `;
+    }
+    if (cat === 'top') {
+      if (item.type === 'none') return `<div style="height:40px; display:flex; align-items:center; color:#94a3b8; font-size:11px;">Boş</div>`;
+      return `
+        <svg width="46" height="40" viewBox="0 0 60 50">
+          <path d="M16,12 L44,12 L52,24 L44,28 L40,22 L40,42 L20,42 L20,22 L16,28 L8,24 Z" fill="${item.color}" stroke="#e2e8f0" stroke-width="1.5"/>
+        </svg>
+      `;
+    }
+    if (cat === 'dress') {
+      if (item.type === 'none') return `<div style="height:40px; display:flex; align-items:center; color:#94a3b8; font-size:11px;">Yok</div>`;
+      return `
+        <svg width="46" height="40" viewBox="0 0 60 50">
+          <path d="M22,8 L38,8 L48,44 L12,44 Z" fill="${item.color}" stroke="#fef08a" stroke-width="1.5"/>
+        </svg>
+      `;
+    }
+    if (cat === 'bottom') {
+      if (item.type === 'none') return `<div style="height:40px; display:flex; align-items:center; color:#94a3b8; font-size:11px;">Yok</div>`;
+      if (item.type === 'pants') {
+        return `<svg width="46" height="40" viewBox="0 0 60 50"><rect x="18" y="8" width="24" height="10" rx="2" fill="${item.color}"/><rect x="18" y="18" width="10" height="26" fill="${item.color}"/><rect x="32" y="18" width="10" height="26" fill="${item.color}"/></svg>`;
+      }
+      return `<svg width="46" height="40" viewBox="0 0 60 50"><path d="M20,10 L40,10 L48,42 L12,42 Z" fill="${item.color}" stroke="#e2e8f0" stroke-width="1.2"/></svg>`;
+    }
+    if (cat === 'shoes') {
+      return `<svg width="46" height="40" viewBox="0 0 60 50"><path d="M10,34 L28,34 L28,39 L8,39 Z" fill="${item.color}" stroke="#cbd5e1"/><path d="M32,34 L50,34 L52,39 L32,39 Z" fill="${item.color}" stroke="#cbd5e1"/></svg>`;
+    }
+    if (cat === 'bag') {
+      if (item.style === 'none') return `<div style="height:40px; display:flex; align-items:center; color:#94a3b8; font-size:11px;">Yok</div>`;
+      return `<svg width="46" height="40" viewBox="0 0 60 50"><path d="M23,18 Q30,6 37,18" stroke="${item.color}" stroke-width="3" fill="none"/><rect x="18" y="18" width="24" height="22" rx="4" fill="${item.color}" stroke="#fff" stroke-width="1.5"/></svg>`;
+    }
+    if (cat === 'eyes') {
+      return `<div style="height:40px; display:flex; align-items:center; justify-content:center;"><span style="width:24px; height:24px; border-radius:50%; background:${item.color}; border:2px solid #fff; display:inline-block;"></span></div>`;
+    }
+    return `<div style="height:40px; display:flex; align-items:center; justify-content:center; font-size:24px;">${item.icon || '✨'}</div>`;
+  }
 
   function renderBarbieSVG(p, uid) {
-
-    const isDress = p.top.type === 'dress';
-
-    const hasBottom = !isDress && p.bottom.type !== 'none';
+    const hasDress = p.dress && p.dress.type === 'dress';
+    const hasTop = !hasDress && p.top && p.top.type !== 'none';
+    const hasBottom = !hasDress && p.bottom && p.bottom.type !== 'none';
 
     return `
-
       <svg width="240" height="350" viewBox="0 0 240 350" style="filter: drop-shadow(0 10px 18px rgba(0,0,0,0.28));">
-
         <defs>
-
           <linearGradient id="skin_${uid}" x1="0" y1="0" x2="1" y2="0">
-
             <stop offset="0%" stop-color="#fde68a"/>
-
             <stop offset="55%" stop-color="#fed7aa"/>
-
             <stop offset="100%" stop-color="#f59e0b"/>
-
           </linearGradient>
-
           <radialGradient id="spot_${uid}" cx="50%" cy="20%" r="70%">
-
             <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
-
             <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-
           </radialGradient>
-
         </defs>
-
         <ellipse cx="120" cy="342" rx="85" ry="12" fill="url(#spot_${uid})"/>
-
         <ellipse cx="120" cy="326" rx="55" ry="9" fill="rgba(0,0,0,0.25)"/>
 
-
-
         ${p.hair.style === 'long' ? `<path d="M68,62 Q48,165 64,225 L176,225 Q192,165 172,62 Z" fill="${p.hair.shadow}"/>` : ''}
-
         ${p.hair.style === 'wavy' ? `<path d="M68,62 Q44,125 66,175 Q46,210 72,235 L168,235 Q194,210 174,175 Q196,125 172,62 Z" fill="${p.hair.shadow}"/>` : ''}
-
         ${p.hair.style === 'bob' ? `<path d="M74,58 Q62,115 76,140 L164,140 Q178,115 166,58 Z" fill="${p.hair.shadow}"/>` : ''}
-
         ${p.hair.style === 'bun' ? `<circle cx="120" cy="28" r="24" fill="${p.hair.color}" stroke="${p.hair.shadow}" stroke-width="2"/>` : ''}
 
-
-
         <rect x="97" y="195" width="17" height="118" rx="8" fill="url(#skin_${uid})"/>
-
         <rect x="126" y="195" width="17" height="118" rx="8" fill="url(#skin_${uid})"/>
 
-
-
         <path d="M84,116 L62,190" stroke="url(#skin_${uid})" stroke-width="12" stroke-linecap="round"/>
-
         <path d="M156,116 L178,190" stroke="url(#skin_${uid})" stroke-width="12" stroke-linecap="round"/>
-
-
 
         <path d="M88,108 L152,108 L142,198 L98,198 Z" fill="url(#skin_${uid})"/>
 
-
-
         <rect x="111" y="90" width="18" height="22" fill="url(#skin_${uid})"/>
-
         <ellipse cx="120" cy="66" rx="30" ry="35" fill="url(#skin_${uid})"/>
 
-
-
         <ellipse cx="100" cy="73" rx="6" ry="3" fill="rgba(244,63,94,0.22)"/>
-
         <ellipse cx="140" cy="73" rx="6" ry="3" fill="rgba(244,63,94,0.22)"/>
 
-
-
         <path d="M98,55 Q105,51 112,55" stroke="${p.hair.shadow}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-
         <path d="M128,55 Q135,51 142,55" stroke="${p.hair.shadow}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-
         <ellipse cx="105" cy="63" rx="5.5" ry="3.8" fill="#ffffff"/>
-
         <circle cx="105" cy="63" r="2.7" fill="${p.eyes.color}"/>
-
         <circle cx="104" cy="62" r="1" fill="#ffffff"/>
-
         <ellipse cx="135" cy="63" rx="5.5" ry="3.8" fill="#ffffff"/>
-
         <circle cx="135" cy="63" r="2.7" fill="${p.eyes.color}"/>
-
         <circle cx="134" cy="62" r="1" fill="#ffffff"/>
-
         <path d="M112,82 Q120,88 128,82" stroke="#e11d48" stroke-width="3" fill="none" stroke-linecap="round"/>
 
-
-
         <path d="M88,64 Q90,26 120,26 Q150,26 152,64 Q142,46 128,52 Q120,44 112,52 Q98,46 88,64 Z" fill="${p.hair.color}"/>
-
         <path d="M100,40 Q120,33 140,40" stroke="${p.hair.highlight}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
 
-
-
         ${hasBottom && p.bottom.type === 'pants' ? `
-
           <rect x="95" y="186" width="21" height="114" rx="4" fill="${p.bottom.color}"/>
-
           <rect x="124" y="186" width="21" height="114" rx="4" fill="${p.bottom.color}"/>
-
           <rect x="95" y="182" width="50" height="22" rx="4" fill="${p.bottom.color}"/>
-
         ` : ''}
-
         ${hasBottom && p.bottom.type === 'skirt' ? `
-
           <path d="M95,182 L145,182 L160,240 L80,240 Z" fill="${p.bottom.color}"/>
-
         ` : ''}
 
-
-
-        ${isDress ? `
-
-          <path d="M88,108 L152,108 L174,272 L66,272 Z" fill="${p.top.color}" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
-
-        ` : `
-
+        ${hasTop ? `
           <path d="M86,108 L154,108 L146,184 L94,184 Z" fill="${p.top.color}" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+        ` : ''}
 
-        `}
-
-
+        ${hasDress ? `
+          <path d="M88,108 L152,108 L176,274 L64,274 Z" fill="${p.dress.color}" stroke="rgba(255,255,255,0.55)" stroke-width="1.8"/>
+        ` : ''}
 
         <path d="M93,310 L116,310 L116,323 L88,323 Z" fill="${p.shoes.color}"/>
-
         <path d="M124,310 L147,310 L152,323 L124,323 Z" fill="${p.shoes.color}"/>
 
-
-
         ${p.bag.style === 'crossbody' ? `
-
           <path d="M92,110 L176,205" stroke="${p.bag.color}" stroke-width="4" fill="none"/>
-
           <rect x="162" y="196" width="32" height="26" rx="5" fill="${p.bag.color}" stroke="#fff" stroke-width="1.5"/>
-
         ` : ''}
-
         ${p.bag.style === 'handbag' ? `
-
           <path d="M170,202 Q178,188 186,202" stroke="${p.bag.color}" stroke-width="3" fill="none"/>
-
           <rect x="162" y="202" width="34" height="26" rx="5" fill="${p.bag.color}" stroke="#fff" stroke-width="1.5"/>
-
         ` : ''}
-
-
 
         <text x="120" y="${p.acc.icon === '👑' ? '26' : (p.acc.icon === '🕶️' ? '68' : '122')}" font-size="23" text-anchor="middle">${p.acc.icon}</text>
-
       </svg>
-
     `;
-
   }
-
-
 
   function renderEditor() {
-
     const p = playersData[currentPlayer];
-
     const cats = [
-
       { id: 'hair', label: '💇‍♀️ Saç' },
-
       { id: 'eyes', label: '👁️ Göz' },
-
-      { id: 'top', label: '👚 Üst/Elbise' },
-
+      { id: 'top', label: '👚 Üst' },
+      { id: 'dress', label: '👗 Elbise' },
       { id: 'bottom', label: '👖 Alt' },
-
       { id: 'shoes', label: '👠 Ayakkabı' },
-
       { id: 'acc', label: '💍 Takı' },
-
       { id: 'bag', label: '👜 Çanta' }
-
     ];
 
-
-
     container.innerHTML = `
-
       <div class="barbie-layout">
-
         <div class="barbie-stage">
-
           <h2 style="color:#0f172a; margin-bottom:4px; font-weight:900;">${p.name}</h2>
-
           <div style="font-size:12px; color:#334155; margin-bottom:6px;">Çanta: <b>${p.bag.name}</b></div>
-
           ${renderBarbieSVG(p, 'p' + currentPlayer)}
-
           <div style="margin-top:8px;">
-
             <button class="action-btn" style="background:linear-gradient(135deg,#e11d48,#be123c); color:white; width:100%;" id="next-barbie-btn">
-
               ${currentPlayer < 2 ? 'Sonraki Oyuncuya Geç ➡' : 'Jüri Puanlamasına Geç 🏆'}
-
             </button>
-
           </div>
-
         </div>
-
         <div class="barbie-controls">
-
           <h3 style="margin-bottom:10px; color:#fbbf24;">Stilini ve Çantanı Seç</h3>
-
           <div class="cat-tabs">
-
             ${cats.map(c => `<button class="cat-btn ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>`).join('')}
-
           </div>
-
           <div class="opt-grid">
-
             ${options[activeCat].map((item, idx) => {
-
               const isSel = p[activeCat].name === item.name;
-
               return `
-
                 <div class="opt-item ${isSel ? 'selected-opt' : ''}" data-idx="${idx}">
-
-                  <div style="width:22px; height:22px; border-radius:50%; background:${item.color && item.color !== 'none' && item.color !== 'transparent' ? item.color : '#64748b'}; margin:0 auto 5px auto; border:1px solid #fff; display:flex; align-items:center; justify-content:center; font-size:12px;">${item.icon || ''}</div>
-
-                  ${item.name}
-
+                  ${renderOptionPreview(activeCat, item)}
+                  <span>${item.name}</span>
                 </div>
-
               `;
-
             }).join('')}
-
           </div>
-
         </div>
-
       </div>
-
     `;
-
-
 
     container.querySelectorAll('.cat-btn').forEach(btn => {
-
       btn.onclick = () => { activeCat = btn.dataset.cat; renderEditor(); };
-
     });
-
     container.querySelectorAll('.opt-item').forEach(item => {
-
       item.onclick = () => {
-
-        playersData[currentPlayer][activeCat] = options[activeCat][item.dataset.idx];
-
+        const chosen = options[activeCat][item.dataset.idx];
+        playersData[currentPlayer][activeCat] = chosen;
+        if (activeCat === 'dress' && chosen.type === 'dress') {
+          playersData[currentPlayer].top = options.top[0];
+          playersData[currentPlayer].bottom = options.bottom[0];
+        } else if ((activeCat === 'top' && chosen.type !== 'none') || (activeCat === 'bottom' && chosen.type !== 'none')) {
+          playersData[currentPlayer].dress = options.dress[0];
+        }
         renderEditor();
-
       };
-
     });
-
     document.getElementById('next-barbie-btn').onclick = () => {
-
       if (currentPlayer < 2) {
-
         currentPlayer++;
-
         renderEditor();
-
       } else {
-
         showJuryResults();
-
       }
-
     };
-
   }
-
-
 
   function calculateScore(p) {
-
-    let themes = [p.top.theme, p.shoes.theme, p.acc.theme];
-
-    if (p.top.type !== 'dress' && p.bottom.theme !== 'dress') themes.push(p.bottom.theme);
-
+    let themes = [p.shoes.theme, p.acc.theme];
+    if (p.dress.type === 'dress') themes.push(p.dress.theme);
+    else {
+      if (p.top.theme !== 'none') themes.push(p.top.theme);
+      if (p.bottom.theme !== 'none') themes.push(p.bottom.theme);
+    }
     if (p.bag.theme !== 'none') themes.push(p.bag.theme);
 
-
-
     let matchCount = 0;
-
     for (let i = 0; i < themes.length; i++) {
-
       for (let j = i + 1; j < themes.length; j++) {
-
         if (themes[i] === themes[j]) matchCount++;
-
       }
-
     }
-
     let base = 4 + Math.min(5, matchCount * 1.3);
-
     let j1 = Math.min(10, Math.max(3, Math.round(base + (Math.random()*2 - 1))));
-
     let j2 = Math.min(10, Math.max(3, Math.round(base + (Math.random()*2 - 1.5))));
-
     let j3 = Math.min(10, Math.max(3, Math.round(base + (Math.random()*2 - 0.5))));
-
     return { j1, j2, j3, total: j1 + j2 + j3 };
-
   }
-
-
 
   function showJuryResults() {
-
     const results = playersData.map((p, i) => ({ ...p, idx: i, scores: calculateScore(p) }));
-
     const maxScore = Math.max(...results.map(r => r.scores.total));
 
-
-
     container.innerHTML = `
-
       <div style="text-align:center; max-width:940px; margin:0 auto;">
-
         <h2 style="color:#fbbf24; margin-bottom:15px;">⚖️ JÜRİ DEĞERLENDİRMESİ (Sertlik: 4/10)</h2>
-
         <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px;">
-
           ${results.map(r => `
-
             <div style="background:linear-gradient(180deg,#1e293b,#0f172a); padding:15px; border-radius:16px; border: 3px solid ${r.scores.total === maxScore ? '#10b981' : '#475569'}; width:275px;">
-
               <h3>${r.name} ${r.scores.total === maxScore ? '👑 KAZANAN!' : ''}</h3>
-
               <div style="transform:scale(0.72); margin:-36px 0;">${renderBarbieSVG(r, 'res' + r.idx)}</div>
-
               <div style="background:#090d16; padding:10px; border-radius:10px; font-size:14px;">
-
                 <div>👩‍⚖️ 1. Jüri: <b>${r.scores.j1}/10</b></div>
-
                 <div>👨‍⚖️ 2. Jüri: <b>${r.scores.j2}/10</b></div>
-
                 <div>👩‍🎤 3. Jüri: <b>${r.scores.j3}/10</b></div>
-
                 <hr style="margin:6px 0; border-color:#334155;">
-
                 <div style="font-size:18px; color:#34d399;">Toplam: <b>${r.scores.total} / 30</b></div>
-
               </div>
-
             </div>
-
           `).join('')}
-
         </div>
-
         <button class="action-btn" style="margin-top:20px; font-size:17px;" onclick="initBarbieGame(document.getElementById('html-game-ui'))">🔄 Yeniden Başlat</button>
-
       </div>
-
     `;
-
   }
 
-
-
   currentGameInstance = {
-
     onKeyDown: (k) => {
-
-      const cats = ['hair', 'eyes', 'top', 'bottom', 'shoes', 'acc', 'bag'];
-
+      const cats = ['hair', 'eyes', 'top', 'dress', 'bottom', 'shoes', 'acc', 'bag'];
       if (k === '0') {
-
         const btn = document.getElementById('next-barbie-btn');
-
         if (btn) btn.click();
-
-      } else if (k >= '1' && k <= '7') {
-
+      } else if (k >= '1' && k <= '8') {
         activeCat = cats[parseInt(k)-1];
-
         renderEditor();
-
-      } else if (k === '8' || k === '9') {
-
-        const idx = k === '8' ? 0 : 1;
-
-        if (options[activeCat][idx]) {
-
-          playersData[currentPlayer][activeCat] = options[activeCat][idx];
-
-          renderEditor();
-
-        }
-
+      } else if (k === '9') {
+        const curIdx = options[activeCat].findIndex(o => o.name === playersData[currentPlayer][activeCat].name);
+        const nextItem = options[activeCat][(curIdx + 1) % options[activeCat].length];
+        playersData[currentPlayer][activeCat] = nextItem;
+        renderEditor();
       }
-
     }
-
   };
-
-
 
   renderEditor();
-
 }
 
-
-
-// 2. HAFIZA KARTLARI
-
+// 2. HAFIZA KARTLARI (Dokunulmadı - Beğenilen yapı korundu)
 function initCardGame(container) {
-
   container.style.display = 'block';
-
   const symbols = ['🍎','🚀','⚽','🎸','🐶','🍕','🌟','💎','🚗','👑'];
-
   let deck = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
-
   let flipped = [];
-
   let matched = [];
-
   let scores = [0, 0, 0];
-
   let turn = 0;
-
   let lockBoard = false;
-
   let tvCursor = 0;
 
-
-
   function render() {
-
     const isGameOver = matched.length === 20;
-
     const maxScore = Math.max(...scores);
 
-
-
     container.innerHTML = `
-
       <div style="text-align:center;">
-
         <div style="display:flex; justify-content:center; gap:18px; margin-bottom:10px; flex-wrap:wrap;">
-
           ${[0,1,2].map(i => `
-
             <div style="padding:10px 22px; border-radius:12px; background:${turn === i && !isGameOver ? 'linear-gradient(135deg,#e11d48,#be123c)' : '#1e293b'}; border:2px solid ${turn === i ? '#fff' : '#475569'}; box-shadow:0 5px 12px rgba(0,0,0,0.4);">
-
               <b>${i+1}. Oyuncu</b><br>Puan: <span style="font-size:18px;">${scores[i]}</span>
-
             </div>
-
           `).join('')}
-
         </div>
-
         ${isGameOver ? `
-
           <h2 style="color:#34d399; margin:14px 0;">🏆 Oyun Bitti! Kazanan: ${scores.map((s,i)=>s===maxScore?(i+1)+'. Oyuncu':'').filter(Boolean).join(' & ')}</h2>
-
           <button class="action-btn" onclick="initCardGame(document.getElementById('html-game-ui'))">🔄 Yeniden Oyna</button>
-
         ` : `<p style="color:#fbbf24; font-weight:600;">Sıra: <b>${turn+1}. Oyuncuda</b> (Eş bulursan 1 puan alır ve tekrar oynarsın!)</p>`}
-
         
-
         <div class="card-grid">
-
           ${deck.map((sym, idx) => {
-
             const isFlipped = flipped.includes(idx) || matched.includes(idx);
-
             const isCursor = selectedPlatform === 'tv' && tvCursor === idx;
-
             return `<div class="mem-card ${isFlipped ? 'flipped' : ''} ${matched.includes(idx) ? 'matched' : ''} ${isCursor ? 'tv-cursor' : ''}" data-idx="${idx}">${isFlipped ? sym : '✦'}</div>`;
-
           }).join('')}
-
         </div>
-
       </div>
-
     `;
-
-
 
     container.querySelectorAll('.mem-card').forEach(card => {
-
       card.onclick = () => flipCard(parseInt(card.dataset.idx));
-
     });
-
   }
-
-
 
   function flipCard(idx) {
-
     if (lockBoard || flipped.includes(idx) || matched.includes(idx)) return;
-
     flipped.push(idx);
-
     render();
 
-
-
     if (flipped.length === 2) {
-
       lockBoard = true;
-
       const [c1, c2] = flipped;
-
       if (deck[c1] === deck[c2]) {
-
         matched.push(c1, c2);
-
         scores[turn] += 1;
-
         flipped = [];
-
         lockBoard = false;
-
         render();
-
       } else {
-
         setTimeout(() => {
-
           flipped = [];
-
           turn = (turn + 1) % 3;
-
           lockBoard = false;
-
           render();
-
         }, 850);
-
       }
-
     }
-
   }
 
-
-
   currentGameInstance = {
-
     onKeyDown: (k) => {
-
       if (k === '4') tvCursor = (tvCursor - 1 + 20) % 20;
-
       if (k === '6') tvCursor = (tvCursor + 1) % 20;
-
       if (k === '2') tvCursor = (tvCursor - 5 + 20) % 20;
-
       if (k === '8') tvCursor = (tvCursor + 5) % 20;
-
       if (k === '5' || k === 'enter') flipCard(tvCursor);
-
       render();
-
     }
-
   };
-
   render();
-
 }
 
-
-
-// 3. ARKADAŞINI KURTAR
-
+// 3. ARKADAŞINI KURTAR (Gelişmiş karakterler + Macera Seçenekleri)
 function initThiefGame(canvas, vCtrl) {
-
   canvas.style.display = 'block';
-
   const ctx = canvas.getContext('2d');
-
   setupMobileButtons(vCtrl, [
-
     { label: '⬅', key: 'arrowleft', side: 'left' },
-
     { label: '➡', key: 'arrowright', side: 'left' },
-
     { label: '⬆', key: 'arrowup', side: 'right' }
-
   ]);
-
-
 
   let state = 'intro';
-
   let introTimer = 0;
-
-  let player = { x: 80, y: 375, w: 30, h: 50, vy: 0, grounded: true };
-
+  let player = { x: 80, y: 372, w: 32, h: 52, vy: 0, grounded: true, runPhase: 0 };
   let thiefCar = { x: 210, y: 380 };
-
   let progress = 0;
-
-  const goalDistance = 3500;
-
+  const goalDistance = 3800;
   let obstacles = [];
-
   let spawnTimer = 0;
+  let choiceTriggered = false;
+  let choiceBoost = 0;
 
-
+  function chooseOption(optNum) {
+    if (state !== 'choice') return;
+    if (optNum === 1) {
+      choiceBoost = 320;
+      progress += 220;
+    } else {
+      player.vy = -14.5;
+      player.grounded = false;
+      progress += 140;
+    }
+    state = 'play';
+  }
 
   function reset() {
-
     state = 'intro';
-
     introTimer = 0;
-
-    player = { x: 80, y: 375, w: 30, h: 50, vy: 0, grounded: true };
-
+    player = { x: 80, y: 372, w: 32, h: 52, vy: 0, grounded: true, runPhase: 0 };
     thiefCar = { x: 210, y: 380 };
-
     progress = 0;
-
     obstacles = [];
-
+    choiceTriggered = false;
+    choiceBoost = 0;
   }
 
-
-
   function update() {
-
     ctx.clearRect(0, 0, 800, 500);
 
-
-
     let sky = ctx.createLinearGradient(0, 0, 0, 425);
-
     sky.addColorStop(0, '#0f172a');
-
     sky.addColorStop(0.55, '#1d4ed8');
-
     sky.addColorStop(1, '#93c5fd');
-
     ctx.fillStyle = sky;
-
     ctx.fillRect(0, 0, 800, 425);
 
-
-
     let sunGlow = ctx.createRadialGradient(670, 85, 8, 670, 85, 95);
-
     sunGlow.addColorStop(0, 'rgba(254,240,138,0.95)');
-
     sunGlow.addColorStop(0.4, 'rgba(253,224,71,0.35)');
-
     sunGlow.addColorStop(1, 'rgba(253,224,71,0)');
-
     ctx.fillStyle = sunGlow;
-
     ctx.beginPath(); ctx.arc(670, 85, 95, 0, Math.PI*2); ctx.fill();
 
-
-
-    ctx.fillStyle = 'rgba(255,255,255,0.75)';
-
-    for (let c = 0; c < 4; c++) {
-
-      let cx = ((c * 240) - (progress * 0.15) % 960 + 960) % 960 - 120;
-
-      let cy = 65 + (c % 2) * 35;
-
-      ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI*2); ctx.arc(cx+18, cy-5, 26, 0, Math.PI*2); ctx.arc(cx+38, cy, 20, 0, Math.PI*2); ctx.fill();
-
-    }
-
-
-
     for (let i = 0; i < 12; i++) {
-
       let bx = ((i * 120) - (progress * 0.35) % 1440 + 1440) % 1440 - 120;
-
       let bh = 130 + (i % 4) * 35;
-
       let by = 425 - bh;
-
       ctx.fillStyle = '#1e293b';
-
       ctx.fillRect(bx, by, 85, bh);
-
       ctx.fillStyle = 'rgba(253, 224, 71, 0.55)';
-
       for (let wy = by + 14; wy < 405; wy += 24) {
-
         for (let wx = bx + 12; wx < bx + 70; wx += 22) {
-
           ctx.fillRect(wx, wy, 10, 12);
-
         }
-
       }
-
     }
-
-
 
     ctx.fillStyle = '#94a3b8';
-
     ctx.fillRect(0, 420, 800, 10);
-
     let roadGrad = ctx.createLinearGradient(0, 430, 0, 500);
-
     roadGrad.addColorStop(0, '#334155');
-
     roadGrad.addColorStop(1, '#0f172a');
-
     ctx.fillStyle = roadGrad;
-
     ctx.fillRect(0, 430, 800, 70);
 
-
-
     ctx.fillStyle = '#facc15';
-
     for (let i = 0; i < 12; i++) {
-
       let lx = ((i * 80) - (progress % 80));
-
       ctx.fillRect(lx, 462, 44, 6);
-
     }
-
-
 
     if (state === 'intro') {
-
       introTimer++;
-
-      drawPerson(ctx, 100, 370, '#10b981', 'Sen');
-
+      drawDetailedCharacter(ctx, 100, 370, '#10b981', '#1e3a8a', 'Sen', 0);
       if (introTimer < 85) {
-
-        drawPerson(ctx, 165, 370, '#f59e0b', 'Arkadaşın');
-
-        drawPerson(ctx, 270 - introTimer, 370, '#ef4444', 'Hırsız');
-
+        drawDetailedCharacter(ctx, 165, 370, '#f59e0b', '#7c2d12', 'Arkadaşın', 0);
+        drawDetailedCharacter(ctx, 270 - introTimer, 370, '#ef4444', '#111827', 'Hırsız', introTimer * 0.3);
       } else {
-
         thiefCar.x += 5.5;
-
         drawCar(ctx, thiefCar.x, 380, '#ef4444', 'Hırsız & Arkadaşın!');
-
       }
-
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
-
-      ctx.fillRect(130, 110, 540, 52);
-
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.fillRect(120, 105, 560, 54);
       ctx.fillStyle = '#fbbf24';
-
-      ctx.font = 'bold 20px sans-serif';
-
-      ctx.fillText('⚠️ HIRSIZ ARKADAŞINI KAÇIRDI! PEŞİNDEN KOŞ!', 155, 143);
-
+      ctx.font = 'bold 19px sans-serif';
+      ctx.fillText('⚠️ HIRSIZ ARKADAŞINI KAÇIRDI! PEŞİNDEN KOŞ!', 150, 139);
       if (introTimer > 175) state = 'play';
-
     } 
-
     else if (state === 'play') {
-
-      let speed = 5.2;
-
+      let speed = 5.4;
+      if (choiceBoost > 0) {
+        speed += 3.2;
+        choiceBoost -= 5;
+      }
       if (activeKeys['arrowright'] || activeKeys['d'] || activeKeys['6']) {
-
         progress += speed;
-
         if (player.x < 260) player.x += 2;
-
+        player.runPhase += 0.35;
       } else {
-
-        progress += 3.2;
-
+        progress += speed * 0.65;
+        player.runPhase += 0.15;
       }
-
       if ((activeKeys['arrowleft'] || activeKeys['a'] || activeKeys['4']) && player.x > 40) {
-
         player.x -= 4;
-
       }
-
       if ((activeKeys['arrowup'] || activeKeys['w'] || activeKeys[' '] || activeKeys['2']) && player.grounded) {
-
         player.vy = -13.5;
-
         player.grounded = false;
-
+        playSoundEffect('jump');
       }
-
-
 
       player.y += player.vy;
-
       player.vy += 0.65;
-
       if (player.y >= 370) {
-
         player.y = 370;
-
         player.vy = 0;
-
         player.grounded = true;
-
       }
 
-
+      if (!choiceTriggered && progress > 1550) {
+        choiceTriggered = true;
+        state = 'choice';
+      }
 
       spawnTimer++;
-
-      if (spawnTimer > 82) {
-
+      if (spawnTimer > 88) {
         obstacles.push({ x: 820, y: 392, w: 34, h: 34, type: Math.random() > 0.5 ? '🚧' : '🛢️' });
-
         spawnTimer = 0;
-
       }
-
-
 
       for (let i = obstacles.length - 1; i >= 0; i--) {
-
         let o = obstacles[i];
-
         o.x -= 6.2;
-
-        ctx.save();
-
-        ctx.shadowColor = 'rgba(0,0,0,0.6)';
-
-        ctx.shadowBlur = 8;
-
         ctx.font = '32px sans-serif';
-
         ctx.fillText(o.type, o.x, o.y + 28);
 
-        ctx.restore();
-
-
-
         if (player.x < o.x + o.w - 8 && player.x + player.w > o.x + 8 && player.y + player.h > o.y + 8) {
-
+          playSoundEffect('hit');
           state = 'gameover';
-
         }
-
         if (o.x < -50) obstacles.splice(i, 1);
-
       }
-
-
 
       let distLeft = goalDistance - progress;
-
       if (distLeft < 600) {
-
         drawCar(ctx, 250 + distLeft, 380, '#ef4444', 'Arkadaşın!');
-
       }
 
-
-
-      drawPerson(ctx, player.x, player.y, '#10b981', 'Sen');
-
-
+      drawDetailedCharacter(ctx, player.x, player.y, '#10b981', '#1e3a8a', 'Sen', player.runPhase);
 
       ctx.fillStyle = 'rgba(15,23,42,0.85)';
-
       ctx.fillRect(195, 18, 410, 24);
-
       ctx.fillStyle = '#10b981';
-
       ctx.fillRect(197, 20, Math.min(406, (progress / goalDistance) * 406), 20);
-
       ctx.fillStyle = '#fff';
-
       ctx.font = 'bold 13px sans-serif';
-
       ctx.fillText(`Hedefe Kalan Mesafe: ${Math.max(0, Math.round(distLeft/10))}m`, 315, 35);
 
-
-
-      if (progress >= goalDistance) state = 'win';
-
+      if (progress >= goalDistance) {
+        playSoundEffect('win10k');
+        state = 'win';
+      }
     }
+    else if (state === 'choice') {
+      drawDetailedCharacter(ctx, player.x, player.y, '#10b981', '#1e3a8a', 'Sen', 0);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.fillRect(120, 110, 560, 200);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(120, 110, 560, 200);
 
-    else if (state === 'win') {
-
-      drawCar(ctx, 400, 380, '#475569', 'Yakalandı!');
-
-      drawPerson(ctx, 320, 370, '#10b981', 'Sen');
-
-      drawPerson(ctx, 360, 370, '#fbbf24', 'Arkadaşın');
-
-      ctx.fillStyle = 'rgba(15,23,42,0.88)';
-
-      ctx.fillRect(150, 120, 500, 160);
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 21px sans-serif';
+      ctx.fillText('⚡ KAVŞAK SEÇENEĞİ! NASIL İLERLEYELİM?', 195, 150);
 
       ctx.fillStyle = '#34d399';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('[1] Kısa Ara Sokaktan Hızla Fırlayarak Mesafe Kapat', 165, 205);
 
-      ctx.font = 'bold 28px sans-serif';
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillText('[2] Yüksek Zıplama Hamlesiyle Engeli Aşarak İlerle', 165, 248);
 
-      ctx.fillText('🎉 ARKADAŞINI KURTARDIN!', 205, 180);
-
-      ctx.fillStyle = '#fff';
-
-      ctx.font = '16px sans-serif';
-
-      ctx.fillText('Tekrar oynamak için R veya 5 tuşuna bas', 248, 232);
-
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '13px sans-serif';
+      ctx.fillText('Klavyede 1 veya 2 tuşuna bas (TV için 1 veya 2)', 245, 288);
     }
-
-    else if (state === 'gameover') {
-
+    else if (state === 'win') {
+      drawCar(ctx, 400, 380, '#475569', 'Yakalandı!');
+      drawDetailedCharacter(ctx, 320, 370, '#10b981', '#1e3a8a', 'Sen', 0);
+      drawDetailedCharacter(ctx, 365, 370, '#fbbf24', '#7c2d12', 'Arkadaşın', 0);
       ctx.fillStyle = 'rgba(15,23,42,0.88)';
-
       ctx.fillRect(150, 120, 500, 160);
-
-      ctx.fillStyle = '#f87171';
-
+      ctx.fillStyle = '#34d399';
       ctx.font = 'bold 28px sans-serif';
-
-      ctx.fillText('💥 ENGELE TAKILDIN!', 250, 180);
-
+      ctx.fillText('🎉 ARKADAŞINI KURTARDIN!', 205, 180);
       ctx.fillStyle = '#fff';
-
       ctx.font = '16px sans-serif';
-
-      ctx.fillText('Yeniden denemek için R veya 5 tuşuna bas', 245, 232);
-
+      ctx.fillText('Tekrar oynamak için R veya 5 tuşuna bas', 248, 232);
     }
-
-
+    else if (state === 'gameover') {
+      ctx.fillStyle = 'rgba(15,23,42,0.88)';
+      ctx.fillRect(150, 120, 500, 160);
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('💥 ENGELE TAKILDIN!', 250, 180);
+      ctx.fillStyle = '#fff';
+      ctx.font = '16px sans-serif';
+      ctx.fillText('Yeniden denemek için R veya 5 tuşuna bas', 245, 232);
+    }
 
     gameLoopId = requestAnimationFrame(update);
-
   }
 
-
-
-  function drawPerson(ctx, x, y, color, label) {
-
+  function drawDetailedCharacter(ctx, x, y, shirtColor, pantsColor, label, phase) {
+    let legSwing = Math.sin(phase) * 7;
     ctx.save();
+    ctx.strokeStyle = pantsColor;
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x + 11, y + 34); ctx.lineTo(x + 11 + legSwing, y + 52);
+    ctx.moveTo(x + 19, y + 34); ctx.lineTo(x + 19 - legSwing, y + 52);
+    ctx.stroke();
 
-    ctx.shadowColor = 'rgba(0,0,0,0.45)';
-
-    ctx.shadowBlur = 6;
-
-    ctx.fillStyle = color;
-
-    ctx.fillRect(x, y + 16, 26, 34);
+    ctx.fillStyle = shirtColor;
+    ctx.beginPath(); ctx.roundRect(x + 5, y + 16, 20, 20, 5); ctx.fill();
 
     ctx.fillStyle = '#fed7aa';
-
-    ctx.beginPath(); ctx.arc(x + 13, y + 8, 9, 0, Math.PI*2); ctx.fill();
-
+    ctx.beginPath(); ctx.arc(x + 15, y + 8, 9, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(x + 18, y + 7, 2, 0, Math.PI*2); ctx.fill();
     ctx.restore();
 
     ctx.fillStyle = '#fff';
-
     ctx.font = 'bold 11px sans-serif';
-
-    ctx.fillText(label, x - 2, y - 6);
-
+    ctx.fillText(label, x - 2, y - 8);
   }
-
-
 
   function drawCar(ctx, x, y, color, label) {
-
     ctx.save();
-
     ctx.shadowColor = 'rgba(0,0,0,0.55)';
-
     ctx.shadowBlur = 10;
-
     ctx.fillStyle = color;
-
-    ctx.fillRect(x, y + 10, 92, 28);
-
-    ctx.fillRect(x + 16, y - 6, 56, 18);
-
+    ctx.beginPath(); ctx.roundRect(x, y + 10, 96, 28, 6); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(x + 18, y - 8, 56, 20, 5); ctx.fill();
     ctx.fillStyle = '#bae6fd';
-
-    ctx.fillRect(x + 22, y - 3, 42, 12);
-
+    ctx.fillRect(x + 24, y - 5, 42, 13);
     ctx.fillStyle = '#0f172a';
-
     ctx.beginPath(); ctx.arc(x + 22, y + 40, 10, 0, Math.PI*2); ctx.fill();
-
-    ctx.beginPath(); ctx.arc(x + 72, y + 40, 10, 0, Math.PI*2); ctx.fill();
-
+    ctx.beginPath(); ctx.arc(x + 74, y + 40, 10, 0, Math.PI*2); ctx.fill();
     ctx.restore();
-
     ctx.fillStyle = '#fff';
-
     ctx.font = 'bold 12px sans-serif';
-
-    ctx.fillText(label, x + 4, y - 14);
-
+    ctx.fillText(label, x + 4, y - 16);
   }
 
-
-
   currentGameInstance = {
-
     onKeyDown: (k) => {
-
-      if ((state === 'win' || state === 'gameover') && (k === 'r' || k === '5' || k === ' ')) reset();
-
+      if (state === 'choice') {
+        if (k === '1') chooseOption(1);
+        if (k === '2') chooseOption(2);
+      } else if ((state === 'win' || state === 'gameover') && (k === 'r' || k === '5' || k === ' ')) {
+        reset();
+      }
     }
-
   };
-
   update();
-
 }
 
-
-
-// 4. BALPUZ ŞEHİR KURMA
-
+// 4. BALPUZ ŞEHİR KURMA (Küçük Alan -> Parayla Alan Açma -> Düzenli Grid/Yol Yerleşimi)
 function initCityGame(container) {
-
   container.style.display = 'block';
-
   let money = 250;
-
   let population = 1;
-
-  let buildings = [];
-
-
+  let unlockedSlots = 6; // İlk 6 düzenli parsel açık
+  const totalSlots = 20; // 5 sütun x 4 satır düzenli grid
+  let slotBuildings = Array(totalSlots).fill(null);
+  slotBuildings[5] = { type: 'citizen', name: 'İlk Vatandaş' };
 
   const catalog = [
-
-    { id: 1, name: 'Minik Ev', icon: '🏠', cost: 250, pop: 1 },
-
-    { id: 2, name: 'Aile Evi', icon: '🏡', cost: 1200, pop: 6 },
-
-    { id: 3, name: 'Apartman', icon: '🏢', cost: 8500, pop: 25 },
-
-    { id: 4, name: 'Dev Gökdelen', icon: '🏙️', cost: 100000, pop: 100 }
-
+    { id: 1, name: 'Minik Ev', cost: 250, pop: 1, kind: 'small' },
+    { id: 2, name: 'Aile Evi', cost: 1200, pop: 6, kind: 'medium' },
+    { id: 3, name: 'Apartman', cost: 8500, pop: 25, kind: 'apt' },
+    { id: 4, name: 'Dev Gökdelen', cost: 100000, pop: 100, kind: 'tower' }
   ];
+  const expandCost = 600;
 
+  function placeBuilding(item) {
+    if (money < item.cost) return;
+    const emptyIdx = slotBuildings.findIndex((b, idx) => idx < unlockedSlots && (!b || b.type === 'citizen'));
+    if (emptyIdx === -1) return;
 
-
-  function buyBuilding(item) {
-
-    if (money >= item.cost) {
-
-      money -= item.cost;
-
-      population += item.pop;
-
-      buildings.push({
-
-        icon: item.icon,
-
-        x: 8 + Math.random() * 82,
-
-        y: 14 + Math.random() * 68
-
-      });
-
-      render();
-
-    }
-
+    money -= item.cost;
+    population += item.pop;
+    slotBuildings[emptyIdx] = { type: 'building', kind: item.kind, name: item.name };
+    render();
   }
 
-
+  function expandArea() {
+    if (unlockedSlots >= totalSlots || money < expandCost) return;
+    money -= expandCost;
+    unlockedSlots = Math.min(totalSlots, unlockedSlots + 4);
+    render();
+  }
 
   const incomeTimer = setInterval(() => {
-
     money += population * 5;
-
     updateStats();
-
   }, 1000);
 
-
-
   function updateStats() {
-
     const mEl = document.getElementById('city-money');
-
     const pEl = document.getElementById('city-pop');
-
     const incEl = document.getElementById('city-inc');
-
+    const expBtn = document.getElementById('btn-expand-area');
     if (mEl) mEl.innerText = money.toLocaleString('tr-TR') + ' TL';
-
     if (pEl) pEl.innerText = population + ' Kişi';
-
     if (incEl) incEl.innerText = '+' + (population * 5).toLocaleString('tr-TR') + ' TL/sn';
-
-
+    if (expBtn) expBtn.disabled = (unlockedSlots >= totalSlots || money < expandCost);
 
     catalog.forEach(item => {
-
       const btn = document.getElementById('buy-b-' + item.id);
-
       if (btn) btn.disabled = money < item.cost;
-
     });
-
   }
 
-
+  function drawBuildingArt(b) {
+    if (!b) return `<div style="font-size:12px; color:rgba(255,255,255,0.45);">Boş Parsel</div>`;
+    if (b.type === 'citizen') {
+      return `
+        <svg width="56" height="56" viewBox="0 0 60 60">
+          <circle cx="30" cy="18" r="7" fill="#fed7aa"/>
+          <rect x="23" y="26" width="14" height="18" rx="4" fill="#38bdf8"/>
+          <rect x="24" y="44" width="5" height="11" fill="#1e293b"/>
+          <rect x="31" y="44" width="5" height="11" fill="#1e293b"/>
+        </svg>
+      `;
+    }
+    if (b.kind === 'small') {
+      return `
+        <svg width="64" height="60" viewBox="0 0 70 64">
+          <polygon points="10,28 35,10 60,28" fill="#dc2626"/>
+          <rect x="16" y="28" width="38" height="28" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+          <rect x="30" y="38" width="10" height="18" fill="#78350f"/>
+        </svg>
+      `;
+    }
+    if (b.kind === 'medium') {
+      return `
+        <svg width="68" height="62" viewBox="0 0 74 66">
+          <polygon points="8,28 37,8 66,28" fill="#ea580c"/>
+          <rect x="14" y="28" width="46" height="30" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+          <rect x="22" y="34" width="10" height="10" fill="#38bdf8"/>
+          <rect x="42" y="34" width="10" height="10" fill="#38bdf8"/>
+        </svg>
+      `;
+    }
+    if (b.kind === 'apt') {
+      return `
+        <svg width="64" height="66" viewBox="0 0 70 70">
+          <rect x="16" y="10" width="38" height="54" rx="3" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="22" y="16" width="8" height="8" fill="#fde047"/>
+          <rect x="40" y="16" width="8" height="8" fill="#fde047"/>
+          <rect x="22" y="30" width="8" height="8" fill="#fde047"/>
+          <rect x="40" y="30" width="8" height="8" fill="#fde047"/>
+          <rect x="22" y="44" width="8" height="8" fill="#38bdf8"/>
+          <rect x="40" y="44" width="8" height="8" fill="#38bdf8"/>
+        </svg>
+      `;
+    }
+    return `
+      <svg width="64" height="68" viewBox="0 0 70 72">
+        <rect x="18" y="4" width="34" height="64" rx="4" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.8"/>
+        <line x1="35" y1="4" x2="35" y2="68" stroke="#60a5fa" stroke-width="2"/>
+        <rect x="22" y="10" width="9" height="7" fill="#fef08a"/>
+        <rect x="39" y="10" width="9" height="7" fill="#fef08a"/>
+        <rect x="22" y="23" width="9" height="7" fill="#fef08a"/>
+        <rect x="39" y="23" width="9" height="7" fill="#fef08a"/>
+        <rect x="22" y="36" width="9" height="7" fill="#fef08a"/>
+        <rect x="39" y="36" width="9" height="7" fill="#fef08a"/>
+      </svg>
+    `;
+  }
 
   function render() {
-
     container.innerHTML = `
-
-      <div style="max-width:920px; margin:0 auto; text-align:center;">
-
-        <div style="display:flex; justify-content:space-around; background:linear-gradient(90deg,#1e293b,#0f172a); padding:13px; border-radius:14px; margin-bottom:15px; border:1px solid rgba(255,255,255,0.12);">
-
+      <div style="max-width:940px; margin:0 auto; text-align:center;">
+        <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:10px; background:linear-gradient(90deg,#1e293b,#0f172a); padding:13px; border-radius:14px; margin-bottom:14px; border:1px solid rgba(255,255,255,0.12);">
           <div>💰 Bütçe: <b id="city-money" style="color:#34d399; font-size:20px;">${money.toLocaleString('tr-TR')} TL</b></div>
-
           <div>👥 Nüfus: <b id="city-pop" style="color:#fbbf24; font-size:20px;">${population} Kişi</b></div>
-
           <div>📈 Gelir: <b id="city-inc" style="color:#38bdf8; font-size:20px;">+${(population * 5).toLocaleString('tr-TR')} TL/sn</b></div>
-
+          <button id="btn-expand-area" class="action-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706); margin:0;" ${(unlockedSlots >= totalSlots || money < expandCost) ? 'disabled' : ''}>
+            🗺️ Yeni Alan Aç (${unlockedSlots}/${totalSlots}) - ${expandCost} TL
+          </button>
         </div>
 
-
-
-        <div style="position:relative; width:100%; height:290px; background:radial-gradient(circle at 20% 20%, #4ade80, #16a34a, #15803d); border-radius:18px; border:4px solid #14532d; overflow:hidden; margin-bottom:15px; box-shadow:inset 0 0 40px rgba(0,0,0,0.4), 0 10px 25px rgba(0,0,0,0.5);">
-
-          <div style="position:absolute; top:48%; left:0; width:100%; height:18px; background:rgba(30,41,59,0.55); border-top:2px dashed rgba(255,255,255,0.45); border-bottom:2px dashed rgba(255,255,255,0.45);"></div>
-
-          <div style="position:absolute; left:50%; top:0; width:18px; height:100%; background:rgba(30,41,59,0.55); border-left:2px dashed rgba(255,255,255,0.45); border-right:2px dashed rgba(255,255,255,0.45);"></div>
-
-          
-
-          <div style="position:absolute; left:49%; top:46%; font-size:24px; filter:drop-shadow(0 3px 4px rgba(0,0,0,0.5));" title="İlk Vatandaş">🧍</div>
-
-          ${buildings.map(b => `<div style="position:absolute; left:${b.x}%; top:${b.y}%; font-size:38px; filter:drop-shadow(0 6px 8px rgba(0,0,0,0.55));">${b.icon}</div>`).join('')}
-
-          ${Array.from({length: Math.min(35, population)}).map((_, i) => `<div style="position:absolute; left:${(i*17)%90 + 5}%; top:${(i*29)%80 + 10}%; font-size:16px; filter:drop-shadow(0 2px 3px rgba(0,0,0,0.5));">🚶</div>`).join('')}
-
+        <div style="background:linear-gradient(180deg,#15803d,#166534); padding:14px; border-radius:18px; border:4px solid #14532d; margin-bottom:14px; box-shadow:inset 0 0 30px rgba(0,0,0,0.35);">
+          <div style="height:10px; background:#334155; border-radius:4px; margin-bottom:10px; border-top:2px dashed #facc15;"></div>
+          <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:10px;">
+            ${slotBuildings.map((b, idx) => {
+              const isOpen = idx < unlockedSlots;
+              return `
+                <div style="height:76px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:${isOpen ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.68)'}; border:2px ${isOpen ? 'solid rgba(255,255,255,0.35)' : 'dashed rgba(255,255,255,0.18)'};">
+                  ${isOpen ? drawBuildingArt(b) : `<span style="font-size:12px; color:#94a3b8;">🔒 Kapalı</span>`}
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div style="height:10px; background:#334155; border-radius:4px; margin-top:10px; border-top:2px dashed #facc15;"></div>
         </div>
-
-
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(185px, 1fr)); gap:12px;">
-
           ${catalog.map(item => `
-
-            <div style="background:linear-gradient(180deg,#1e293b,#0f172a); padding:13px; border-radius:14px; border:1px solid #334155; box-shadow:0 6px 14px rgba(0,0,0,0.35);">
-
-              <div style="font-size:34px; filter:drop-shadow(0 3px 5px rgba(0,0,0,0.5));">${item.icon}</div>
-
-              <div style="font-weight:bold; margin-top:4px;">${item.name}</div>
-
-              <div style="font-size:13px; color:#fbbf24;">+${item.pop} İnsan (+${item.pop*5} TL/sn)</div>
-
-              <button id="buy-b-${item.id}" class="action-btn" style="width:100%; margin:8px 0 0 0;" ${money < item.cost ? 'disabled' : ''}>
-
+            <div style="background:linear-gradient(180deg,#1e293b,#0f172a); padding:13px; border-radius:14px; border:1px solid #334155;">
+              <div style="font-weight:bold; font-size:15px;">${item.name}</div>
+              <div style="font-size:13px; color:#fbbf24; margin:4px 0;">+${item.pop} İnsan (+${item.pop*5} TL/sn)</div>
+              <button id="buy-b-${item.id}" class="action-btn" style="width:100%; margin:6px 0 0 0;" ${money < item.cost ? 'disabled' : ''}>
                 İnşa Et (${item.cost.toLocaleString('tr-TR')} TL)
-
               </button>
-
             </div>
-
           `).join('')}
-
         </div>
-
       </div>
-
     `;
 
-
-
+    document.getElementById('btn-expand-area').onclick = expandArea;
     catalog.forEach(item => {
-
-      document.getElementById('buy-b-' + item.id).onclick = () => buyBuilding(item);
-
+      document.getElementById('buy-b-' + item.id).onclick = () => placeBuilding(item);
     });
-
   }
 
-
-
   currentGameInstance = {
-
     cleanup: () => clearInterval(incomeTimer),
-
     onKeyDown: (k) => {
-
-      if (k >= '1' && k <= '4') buyBuilding(catalog[parseInt(k)-1]);
-
+      if (k >= '1' && k <= '4') placeBuilding(catalog[parseInt(k)-1]);
+      if (k === '5') expandArea();
     }
-
   };
-
   render();
-
 }
 
-
-
-// 6. ÇİM BİÇME USTASI
-
+// 6. ÇİM BİÇME USTASI (Gelişmiş karakter + alet çizimi + daha fazla alet + zorlaştırılmış kazanç)
 function initMowingGame(canvas, vCtrl) {
-
   canvas.style.display = 'block';
-
   const ctx = canvas.getContext('2d');
-
   setupMobileButtons(vCtrl, [
-
     { label: '⬅', key: 'arrowleft', side: 'left' },
-
     { label: '➡', key: 'arrowright', side: 'left' },
-
     { label: '⬆', key: 'arrowup', side: 'right' },
-
     { label: '⬇', key: 'arrowdown', side: 'right' },
-
     { label: '⚡', key: '5', side: 'right' }
-
   ]);
 
-
-
   const cols = 40, rows = 25;
-
   const cellW = 800 / cols, cellH = 500 / rows;
-
   let grid = Array.from({length: rows}, () => Array(cols).fill(1));
-
   let totalGrass = cols * rows;
-
   let mowedCount = 0;
 
-
-
-  let player = { x: 400, y: 250, speed: 3.6 };
-
+  let player = { x: 400, y: 250, speed: 3.3, angle: 0, step: 0 };
   let money = 0;
-
   let toolLevel = 0;
-
   let particles = [];
 
+  // Daha fazla alet ve daha zorlu maliyet/kazanç dengesi
   const tools = [
-
-    { name: 'Küçük Orak 🗡️', radius: 18, speed: 3.6, cost: 0 },
-
-    { name: 'Büyük Tırpan 🪓', radius: 32, speed: 4.3, cost: 150 },
-
-    { name: 'Çim Biçme Makinesi 🚜', radius: 50, speed: 5.3, cost: 500 },
-
-    { name: 'Dev Biçerdöver 🚛', radius: 75, speed: 6.6, cost: 1500 }
-
+    { name: 'Küçük Orak', radius: 16, speed: 3.3, payout: 1, cost: 0, color: '#cbd5e1' },
+    { name: 'Çiftçi Tırpanı', radius: 24, speed: 3.8, payout: 1.5, cost: 260, color: '#94a3b8' },
+    { name: 'Bahçe Motoru', radius: 34, speed: 4.4, payout: 2, cost: 750, color: '#38bdf8' },
+    { name: 'Çim Biçme Makinesi', radius: 46, speed: 5.1, payout: 3, cost: 1800, color: '#f59e0b' },
+    { name: 'Turbo Biçici', radius: 60, speed: 5.9, payout: 4, cost: 3800, color: '#a855f7' },
+    { name: 'Dev Biçerdöver', radius: 76, speed: 6.8, payout: 6, cost: 7500, color: '#ef4444' }
   ];
 
-
+  let coinAccum = 0;
 
   function upgradeTool() {
-
     if (toolLevel < tools.length - 1 && money >= tools[toolLevel + 1].cost) {
-
       money -= tools[toolLevel + 1].cost;
-
       toolLevel++;
-
       player.speed = tools[toolLevel].speed;
-
     }
-
   }
-
-
 
   function resetField() {
-
     grid = Array.from({length: rows}, () => Array(cols).fill(1));
-
     mowedCount = 0;
-
   }
-
-
 
   function update() {
+    let moving = false;
+    if (activeKeys['arrowleft'] || activeKeys['a'] || activeKeys['4']) { player.x -= player.speed; player.angle = Math.PI; moving = true; }
+    if (activeKeys['arrowright'] || activeKeys['d'] || activeKeys['6']) { player.x += player.speed; player.angle = 0; moving = true; }
+    if (activeKeys['arrowup'] || activeKeys['w'] || activeKeys['2']) { player.y -= player.speed; player.angle = -Math.PI/2; moving = true; }
+    if (activeKeys['arrowdown'] || activeKeys['s'] || activeKeys['8']) { player.y += player.speed; player.angle = Math.PI/2; moving = true; }
+    if (moving) player.step += 0.25;
 
-    if (activeKeys['arrowleft'] || activeKeys['a'] || activeKeys['4']) player.x -= player.speed;
-
-    if (activeKeys['arrowright'] || activeKeys['d'] || activeKeys['6']) player.x += player.speed;
-
-    if (activeKeys['arrowup'] || activeKeys['w'] || activeKeys['2']) player.y -= player.speed;
-
-    if (activeKeys['arrowdown'] || activeKeys['s'] || activeKeys['8']) player.y += player.speed;
-
-
-
-    player.x = Math.max(10, Math.min(790, player.x));
-
-    player.y = Math.max(46, Math.min(490, player.y));
-
-
+    player.x = Math.max(14, Math.min(786, player.x));
+    player.y = Math.max(52, Math.min(486, player.y));
 
     let soilGrad = ctx.createLinearGradient(0, 0, 0, 500);
-
     soilGrad.addColorStop(0, '#92400e');
-
     soilGrad.addColorStop(1, '#78350f');
-
     ctx.fillStyle = soilGrad;
-
     ctx.fillRect(0, 0, 800, 500);
 
-
-
-    const r = tools[toolLevel].radius;
+    const curTool = tools[toolLevel];
+    const r = curTool.radius;
 
     for (let row = 0; row < rows; row++) {
-
       for (let col = 0; col < cols; col++) {
-
         if (grid[row][col] === 1) {
-
           let gx = col * cellW + cellW/2;
-
           let gy = row * cellH + cellH/2;
-
           if (Math.hypot(player.x - gx, player.y - gy) < r) {
-
             grid[row][col] = 0;
-
             mowedCount++;
-
-            money += 2;
-
-            for (let p = 0; p < 2; p++) {
-
-              particles.push({
-
-                x: gx, y: gy,
-
-                vx: (Math.random() - 0.5) * 3.5,
-
-                vy: (Math.random() - 0.5) * 3.5,
-
-                life: 16
-
-              });
-
+            coinAccum += curTool.payout;
+            if (coinAccum >= 1) {
+              let whole = Math.floor(coinAccum);
+              money += whole;
+              coinAccum -= whole;
             }
-
+            if (particles.length < 45) {
+              particles.push({
+                x: gx, y: gy,
+                vx: (Math.random() - 0.5) * 3,
+                vy: (Math.random() - 0.5) * 3,
+                life: 12
+              });
+            }
           } else {
-
             ctx.fillStyle = (row + col) % 2 === 0 ? '#22c55e' : '#16a34a';
-
             ctx.fillRect(col * cellW, row * cellH, cellW + 0.5, cellH + 0.5);
-
-            ctx.fillStyle = 'rgba(255,255,255,0.12)';
-
-            ctx.fillRect(col * cellW + 3, row * cellH + 3, 3, 8);
-
           }
-
         }
-
       }
-
     }
-
-
 
     for (let i = particles.length - 1; i >= 0; i--) {
-
       let pt = particles[i];
-
       pt.x += pt.vx; pt.y += pt.vy; pt.life--;
-
-      ctx.fillStyle = '#4ade80';
-
+      ctx.fillStyle = '#86efac';
       ctx.fillRect(pt.x, pt.y, 4, 4);
-
       if (pt.life <= 0) particles.splice(i, 1);
-
     }
 
-
-
+    // Kesim alanı göstergesi
     ctx.save();
-
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-
-    ctx.lineWidth = 2;
-
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.setLineDash([5, 5]);
+    ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.arc(player.x, player.y, r, 0, Math.PI*2); ctx.stroke();
+    ctx.setLineDash([]);
 
+    // Karakter ve elindeki alet
+    ctx.translate(player.x, player.y);
+    ctx.rotate(player.angle);
 
+    // Elindeki biçme aleti / orak
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(22, Math.sin(player.step) * 4); ctx.stroke();
 
-    ctx.shadowColor = 'rgba(0,0,0,0.6)';
+    ctx.strokeStyle = curTool.color;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(20, 0, 10, -0.9, 0.9); ctx.stroke();
 
-    ctx.shadowBlur = 10;
-
-    ctx.fillStyle = '#f43f5e';
-
-    ctx.beginPath(); ctx.arc(player.x, player.y, 12, 0, Math.PI*2); ctx.fill();
-
+    // Karakter omuz ve baş
+    ctx.fillStyle = '#e11d48';
+    ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fed7aa';
+    ctx.beginPath(); ctx.arc(2, 0, 7, 0, Math.PI*2); ctx.fill();
     ctx.restore();
 
-
-
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
-
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
     ctx.fillRect(0, 0, 800, 40);
-
     ctx.fillStyle = '#fff';
-
-    ctx.font = 'bold 14px sans-serif';
-
+    ctx.font = 'bold 13px sans-serif';
     let pct = Math.round((mowedCount / totalGrass) * 100);
-
-    ctx.fillText(`💰 Para: ${money} TL  |  Ekipman: ${tools[toolLevel].name}  |  Temizlenen: %${pct}`, 15, 25);
-
-
+    ctx.fillText(`💰 Para: ${money} TL | Alet: ${curTool.name} (Sv.${toolLevel+1}/${tools.length}) | Alan: %${pct}`, 14, 25);
 
     if (toolLevel < tools.length - 1) {
-
       let next = tools[toolLevel + 1];
-
       ctx.fillStyle = money >= next.cost ? '#34d399' : '#fbbf24';
-
-      ctx.fillText(`[E / 5] Geliştir: ${next.name} (${next.cost} TL)`, 500, 25);
-
+      ctx.fillText(`[E / 5] ${next.name} (${next.cost} TL)`, 545, 25);
     }
-
-
 
     if (mowedCount >= totalGrass) {
-
       ctx.fillStyle = 'rgba(15,23,42,0.88)';
-
       ctx.fillRect(200, 180, 400, 120);
-
       ctx.fillStyle = '#34d399';
-
       ctx.font = 'bold 24px sans-serif';
-
       ctx.fillText('🎉 TARLA TERTEMİZ OLDU!', 240, 230);
-
       ctx.fillStyle = '#fff';
-
       ctx.font = '15px sans-serif';
-
       ctx.fillText('Yeni tarla için R veya 0 tuşuna bas', 278, 265);
-
     }
-
-
 
     gameLoopId = requestAnimationFrame(update);
-
   }
 
-
-
   currentGameInstance = {
-
     onKeyDown: (k) => {
-
       if (k === 'e' || k === '5') upgradeTool();
-
       if ((k === 'r' || k === '0') && mowedCount >= totalGrass) resetField();
-
     }
-
   };
-
   update();
-
 }
 
-
-
-// 7. ARENA VE HALTER DÖVÜŞÜ
-
+// 7. ARENA VE HALTER DÖVÜŞÜ (Tamamen yenilenmiş görsel sahne, animasyon ve 10 seviyeli halter/arena)
 function initFightGame(container) {
-
   container.style.display = 'block';
-
   let strength = 5;
-
   let money = 0;
-
   let halterLevel = 1;
-
   let isTraining = false;
-
   let trainProgress = 0;
-
-  let battleLog = 'Arenaya çık veya halter çalışarak güçlen!';
-
-
+  let mode = 'gym'; // 'gym' veya 'arena'
+  let enemy = { name: 'Çaylak Dövüşçü', str: 5, hp: 100, maxHp: 100 };
+  let playerHp = 100;
+  let statusMsg = 'Halter salonunda 3 sn çalışarak güçlen veya Arenada dövüş!';
 
   const halters = [
-
     { lvl: 1, name: 'Plastik Dambıl', gain: 1, cost: 0 },
-
     { lvl: 2, name: 'Demir Dambıl', gain: 2, cost: 100 },
-
     { lvl: 3, name: 'Hafif Halter', gain: 3, cost: 300 },
-
     { lvl: 4, name: 'Orta Halter', gain: 4, cost: 750 },
-
     { lvl: 5, name: 'Sporcu Halteri', gain: 5, cost: 1500 },
-
     { lvl: 6, name: 'Ağır Halter', gain: 6, cost: 3000 },
-
     { lvl: 7, name: 'Şampiyon Halteri', gain: 7, cost: 5500 },
-
     { lvl: 8, name: 'Titan Halteri', gain: 8, cost: 8500 },
-
     { lvl: 9, name: 'Herkül Halteri', gain: 9, cost: 11500 },
-
     { lvl: 10, name: 'Efsanevi Altın Halter', gain: 10, cost: 15000 }
-
   ];
-
-
 
   let trainInterval = null;
 
-
-
   function startTraining() {
-
     if (isTraining) return;
-
+    mode = 'gym';
     isTraining = true;
-
     trainProgress = 0;
-
+    statusMsg = '🏋️ Halter kaldırılıyor... (3 saniye)';
     render();
 
     trainInterval = setInterval(() => {
-
       trainProgress += 10;
-
       const bar = document.getElementById('train-bar');
-
       if (bar) bar.style.width = trainProgress + '%';
-
       if (trainProgress >= 100) {
-
         clearInterval(trainInterval);
-
         isTraining = false;
-
         let gained = halters[halterLevel - 1].gain;
-
         strength += gained;
-
-        battleLog = `💪 3 saniyelik antrenman tamamlandı! +${gained} Güç kazandın!`;
-
+        statusMsg = `💪 Antrenman bitti! +${gained} Güç kazandın (Toplam Güç: ${strength}).`;
         render();
-
       }
-
     }, 300);
-
   }
-
-
 
   function upgradeHalter() {
-
     if (halterLevel < 10) {
-
       let next = halters[halterLevel];
-
       if (money >= next.cost) {
-
         money -= next.cost;
-
         halterLevel++;
-
-        battleLog = `🏋️ ${next.name} satın alındı! Artık her antrenman +${next.gain} güç verecek!`;
-
+        statusMsg = `⬆️ ${next.name} (Seviye ${halterLevel}) açıldı! Her antrenman +${next.gain} Güç verir.`;
         render();
-
       }
-
     }
-
   }
-
-
 
   function fightArena() {
+    if (isTraining) return;
+    mode = 'arena';
+    const names = ['Sokak Boksörü', 'Demir Yumruk', 'Kafes Savaşçısı', 'Ağır Siklet', 'Arena Lordu'];
+    let enemyStr = Math.max(2, Math.round(strength * (0.72 + Math.random() * 0.48)));
+    let eName = names[Math.min(names.length - 1, Math.floor(enemyStr / 12))];
+    let reward = enemyStr * 18;
 
-    let enemyStr = Math.max(2, Math.round(strength * (0.7 + Math.random() * 0.55)));
-
-    let reward = enemyStr * 15;
-
-
+    enemy = { name: eName, str: enemyStr, hp: 0, maxHp: enemyStr * 10 };
+    playerHp = strength * 10;
 
     if (strength >= enemyStr) {
-
       money += reward;
-
-      battleLog = `⚔️ KAZANDIN! (Sen: ${strength} Güç vs Rakip: ${enemyStr} Güç) -> +${reward} TL ödül aldın!`;
-
+      statusMsg = `🏆 ${eName} (${enemyStr} Güç) nakavt edildi! +${reward} TL kazandın!`;
     } else {
-
-      let loss = Math.min(money, Math.round(reward * 0.3));
-
+      let loss = Math.min(money, Math.round(reward * 0.25));
       money -= loss;
-
-      battleLog = `💀 YENİLDİN! (Sen: ${strength} Güç vs Rakip: ${enemyStr} Güç) -> Daha fazla halter çalış!`;
-
+      statusMsg = `💥 ${eName} (${enemyStr} Güç) daha güçlüydü! Halter çalışıp tekrar dene.`;
     }
-
     render();
-
   }
 
+  function drawSceneSVG() {
+    const curH = halters[halterLevel - 1];
+    const liftY = isTraining ? Math.sin((trainProgress / 100) * Math.PI) * -26 : 0;
 
+    if (mode === 'gym') {
+      return `
+        <svg width="100%" height="175" viewBox="0 0 600 175" style="background:linear-gradient(180deg,#0f172a,#1e293b); border-radius:14px; border:1px solid #334155;">
+          <rect x="0" y="138" width="600" height="37" fill="#334155"/>
+          <rect x="180" y="132" width="240" height="10" rx="4" fill="#0f172a"/>
+          <circle cx="300" cy="72" r="14" fill="#fed7aa"/>
+          <path d="M276,88 L324,88 L314,132 L286,132 Z" fill="#ef4444"/>
+          <g transform="translate(0, ${liftY})">
+            <line x1="230" y1="84" x2="370" y2="84" stroke="#e2e8f0" stroke-width="5"/>
+            <rect x="220" y="64" width="14" height="40" rx="3" fill="#f59e0b"/>
+            <rect x="366" y="64" width="14" height="40" rx="3" fill="#f59e0b"/>
+          </g>
+          <text x="16" y="26" fill="#fbbf24" font-size="13" font-weight="bold">SALON • ${curH.name} (+${curH.gain} Güç)</text>
+        </svg>
+      `;
+    }
+
+    return `
+      <svg width="100%" height="175" viewBox="0 0 600 175" style="background:linear-gradient(180deg,#31102f,#1e1b4b); border-radius:14px; border:1px solid #475569;">
+        <rect x="0" y="138" width="600" height="37" fill="#7f1d1d"/>
+        <line x1="40" y1="95" x2="560" y2="95" stroke="#ef4444" stroke-width="3"/>
+        <line x1="40" y1="115" x2="560" y2="115" stroke="#f8fafc" stroke-width="3"/>
+        <circle cx="170" cy="74" r="14" fill="#fed7aa"/>
+        <rect x="152" y="90" width="36" height="44" rx="6" fill="#3b82f6"/>
+        <circle cx="430" cy="74" r="14" fill="#fed7aa"/>
+        <rect x="412" y="90" width="36" height="44" rx="6" fill="#ef4444"/>
+        <text x="16" y="26" fill="#f43f5e" font-size="13" font-weight="bold">ARENA • Sen (${strength}) vs ${enemy.name} (${enemy.str})</text>
+      </svg>
+    `;
+  }
 
   function render() {
-
     const curH = halters[halterLevel - 1];
-
     const nextH = halterLevel < 10 ? halters[halterLevel] : null;
 
-
-
     container.innerHTML = `
-
-      <div style="max-width:820px; margin:0 auto; text-align:center;">
-
-        <div style="display:flex; justify-content:space-around; background:linear-gradient(90deg,#1e293b,#0f172a); padding:15px; border-radius:14px; margin-bottom:15px; border:1px solid rgba(255,255,255,0.12);">
-
+      <div style="max-width:840px; margin:0 auto; text-align:center;">
+        <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:10px; background:linear-gradient(90deg,#1e293b,#0f172a); padding:14px; border-radius:14px; margin-bottom:14px; border:1px solid rgba(255,255,255,0.12);">
           <div>💪 Gücün: <b style="color:#f43f5e; font-size:22px;">${strength}</b></div>
-
           <div>💰 Para: <b style="color:#34d399; font-size:22px;">${money.toLocaleString('tr-TR')} TL</b></div>
-
           <div>🏋️ Halter Seviyesi: <b style="color:#fbbf24; font-size:22px;">${halterLevel} / 10</b></div>
-
         </div>
 
+        <div style="margin-bottom:14px;">${drawSceneSVG()}</div>
 
-
-        <div style="background:#090d16; border:2px solid #334155; padding:13px; border-radius:12px; margin-bottom:20px; color:#f8fafc; font-weight:600;">
-
-          ${battleLog}
-
+        <div style="background:#090d16; border:2px solid #334155; padding:12px; border-radius:12px; margin-bottom:16px; color:#f8fafc; font-weight:600;">
+          ${statusMsg}
         </div>
 
-
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:20px;">
-
-          <div style="background:linear-gradient(180deg,#1e293b,#0f172a); padding:22px; border-radius:16px; border:1px solid #334155; box-shadow:0 10px 24px rgba(0,0,0,0.45);">
-
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:18px;">
+          <div style="background:linear-gradient(180deg,#1e293b,#0f172a); padding:18px; border-radius:16px; border:1px solid #334155;">
             <h3 style="color:#fbbf24;">🏋️ Halter Salonu</h3>
-
-            <p style="font-size:13px; color:#cbd5e1; margin:8px 0;">Mevcut: <b>${curH.name}</b> (+${curH.gain} Güç / 3 sn)</p>
-
-            <div style="width:100%; height:16px; background:#090d16; border-radius:8px; overflow:hidden; margin:12px 0; border:1px solid #334155;">
-
+            <p style="font-size:13px; color:#cbd5e1; margin:6px 0;">Mevcut: <b>${curH.name}</b> (+${curH.gain} Güç / 3 sn)</p>
+            <div style="width:100%; height:14px; background:#090d16; border-radius:8px; overflow:hidden; margin:10px 0; border:1px solid #334155;">
               <div id="train-bar" style="width:${trainProgress}%; height:100%; background:linear-gradient(90deg,#f59e0b,#fbbf24); transition:0.2s;"></div>
-
             </div>
-
             <button class="action-btn" style="width:100%;" id="btn-train" ${isTraining ? 'disabled' : ''}>
-
-              ${isTraining ? 'Antrenman Yapılıyor (3 sn)...' : '💪 Antrenman Yap (+' + curH.gain + ' Güç)'}
-
+              ${isTraining ? 'Antrenman Yapılıyor (3 sn)...' : '[1] Antrenman Yap (+' + curH.gain + ' Güç)'}
             </button>
-
             ${nextH ? `
-
-              <button class="action-btn" style="width:100%; background:linear-gradient(135deg,#3b82f6,#2563eb);" id="btn-upg-h" ${money < nextH.cost ? 'disabled' : ''}>
-
-                ⬆️ Seviye ${nextH.lvl}: ${nextH.name} (${nextH.cost.toLocaleString('tr-TR')} TL)
-
+              <button class="action-btn" style="width:100%; background:linear-gradient(135deg,#3b82f6,#2563eb);" id="btn-upg-h" ${(money < nextH.cost || isTraining) ? 'disabled' : ''}>
+                [2] Seviye ${nextH.lvl}: ${nextH.name} (${nextH.cost.toLocaleString('tr-TR')} TL)
               </button>
-
             ` : '<p style="color:#34d399; margin-top:10px; font-weight:bold;">Maksimum Halter Seviyesi!</p>'}
-
           </div>
 
-
-
-          <div style="background:linear-gradient(180deg,#1e293b,#0f172a); padding:22px; border-radius:16px; border:1px solid #334155; box-shadow:0 10px 24px rgba(0,0,0,0.45); display:flex; flex-direction:column; justify-content:space-between;">
-
+          <div style="background:linear-gradient(180deg,#1e293b,#0f172a); padding:18px; border-radius:16px; border:1px solid #334155; display:flex; flex-direction:column; justify-content:space-between;">
             <div>
-
               <h3 style="color:#f43f5e;">⚔️ Dövüş Arenası</h3>
-
-              <div style="font-size:66px; margin:14px 0; filter:drop-shadow(0 6px 12px rgba(244,63,94,0.45));">🥊</div>
-
-              <p style="font-size:13px; color:#cbd5e1;">Seviyene uygun rakiplerle savaş ve güçlerine göre para kazan!</p>
-
+              <p style="font-size:13px; color:#cbd5e1; margin-top:8px;">Gücüne göre rakiplerle karşılaş ve kazandıkça yüksek ödüller al!</p>
             </div>
-
-            <button class="action-btn" style="width:100%; background:linear-gradient(135deg,#f43f5e,#e11d48); color:white; font-size:16px;" id="btn-fight">
-
-              ⚔️ ARENADA SAVAŞ!
-
+            <button class="action-btn" style="width:100%; background:linear-gradient(135deg,#f43f5e,#e11d48); color:white; font-size:16px;" id="btn-fight" ${isTraining ? 'disabled' : ''}>
+              [5] ARENADA SAVAŞ!
             </button>
-
           </div>
-
         </div>
-
       </div>
-
     `;
 
-
-
     document.getElementById('btn-train').onclick = startTraining;
-
     if (nextH) document.getElementById('btn-upg-h').onclick = upgradeHalter;
-
     document.getElementById('btn-fight').onclick = fightArena;
-
   }
 
-
-
   currentGameInstance = {
-
     cleanup: () => clearInterval(trainInterval),
-
     onKeyDown: (k) => {
-
       if (k === '1') startTraining();
-
       if (k === '2') upgradeHalter();
-
       if (k === '5') fightArena();
-
     }
-
   };
-
   render();
-
 }
 
-
-
-// 8. ARABA YARIŞI
-
+// 8. ARABA YARIŞI (Ataletli/sürtünmeli hızlanma ve kademeli yavaşlama)
 function initRacingGame(canvas, vCtrl) {
-
   canvas.style.display = 'block';
-
   const ctx = canvas.getContext('2d');
-
   setupMobileButtons(vCtrl, [
-
     { label: 'P1 🏎️', key: '1', side: 'left' },
-
     { label: 'P2 🚙', key: '9', side: 'right' },
-
     { label: 'P3 🚕', key: '7', side: 'right' }
-
   ]);
-
-
 
   let cars = [
-
-    { name: '1. Oyuncu (Kırmızı)', color: '#ef4444', x: 60, y: 142, laps: 0, keyPC: 'w', keyTV: '1' },
-
-    { name: '2. Oyuncu (Mavi)', color: '#3b82f6', x: 60, y: 252, laps: 0, keyPC: 'arrowup', keyTV: '9' },
-
-    { name: '3. Oyuncu (Yeşil)', color: '#10b981', x: 60, y: 362, laps: 0, keyPC: 'i', keyTV: '7' }
-
+    { name: '1. Oyuncu (Kırmızı)', color: '#ef4444', x: 60, y: 142, vx: 0, laps: 0, keyPC: 'w', keyTV: '1' },
+    { name: '2. Oyuncu (Mavi)', color: '#3b82f6', x: 60, y: 252, vx: 0, laps: 0, keyPC: 'arrowup', keyTV: '9' },
+    { name: '3. Oyuncu (Yeşil)', color: '#10b981', x: 60, y: 362, vx: 0, laps: 0, keyPC: 'i', keyTV: '7' }
   ];
-
   let winner = null;
-
   const finishX = 720;
 
-
-
   function boostCar(idx) {
-
     if (winner) return;
-
-    cars[idx].x += 22;
-
-    if (cars[idx].x >= finishX) {
-
-      cars[idx].laps++;
-
-      if (cars[idx].laps >= 3) {
-
-        winner = cars[idx].name;
-
-      } else {
-
-        cars[idx].x = 60;
-
-      }
-
-    }
-
+    cars[idx].vx = Math.min(13, cars[idx].vx + 3.2);
   }
 
-
-
   function update() {
-
     ctx.clearRect(0, 0, 800, 500);
-
-
 
     let grassGrad = ctx.createLinearGradient(0, 70, 0, 500);
-
     grassGrad.addColorStop(0, '#22c55e');
-
     grassGrad.addColorStop(1, '#15803d');
-
     ctx.fillStyle = grassGrad;
-
     ctx.fillRect(0, 70, 800, 430);
 
-
-
     ctx.fillStyle = '#1e293b';
-
     ctx.fillRect(40, 100, 720, 330);
-
     ctx.strokeStyle = '#94a3b8';
-
     ctx.lineWidth = 3;
-
     ctx.strokeRect(40, 100, 720, 330);
 
-
-
     ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-
     ctx.lineWidth = 2;
-
     ctx.setLineDash([22, 14]);
-
     ctx.beginPath(); ctx.moveTo(40, 210); ctx.lineTo(760, 210); ctx.stroke();
-
     ctx.beginPath(); ctx.moveTo(40, 320); ctx.lineTo(760, 320); ctx.stroke();
-
     ctx.setLineDash([]);
 
-
-
     for (let row = 0; row < 22; row++) {
-
       for (let col = 0; col < 2; col++) {
-
         ctx.fillStyle = (row + col) % 2 === 0 ? '#ffffff' : '#0f172a';
-
         ctx.fillRect(finishX + col * 7, 100 + row * 15, 7, 15);
-
       }
-
     }
 
-
-
     ctx.fillStyle = '#0f172a';
-
     ctx.fillRect(0, 0, 800, 70);
 
-
-
     cars.forEach((c, i) => {
+      if (!winner) {
+        c.x += c.vx;
+        // Hız aniden kesilmez, sürtünmeyle düşe düşe azalır
+        c.vx *= 0.955;
+        if (c.vx < 0.05) c.vx = 0;
+
+        if (c.x >= finishX) {
+          c.laps++;
+          if (c.laps >= 3) {
+            winner = c.name;
+            playSoundEffect('win10k');
+          } else {
+            c.x = 60;
+          }
+        }
+      }
 
       ctx.fillStyle = c.color;
-
-      ctx.font = 'bold 14px sans-serif';
-
+      ctx.font = 'bold 13px sans-serif';
       let ctrlText = selectedPlatform === 'tv' ? `Tuş: [${c.keyTV}]` : `Tuş: [${c.keyPC.toUpperCase()} / ${c.keyTV}]`;
-
       ctx.fillText(`${c.name}: ${c.laps}/3 Tur (${ctrlText})`, 18 + i * 265, 42);
 
-
-
       ctx.save();
-
       ctx.shadowColor = 'rgba(0,0,0,0.6)';
-
       ctx.shadowBlur = 8;
-
       ctx.fillStyle = c.color;
-
       ctx.beginPath(); ctx.roundRect(c.x, c.y, 58, 32, 8); ctx.fill();
-
       ctx.fillStyle = '#e0f2fe';
-
       ctx.fillRect(c.x + 34, c.y + 5, 16, 22);
-
       ctx.fillStyle = '#090d16';
-
       ctx.fillRect(c.x + 8, c.y - 4, 13, 4);
-
       ctx.fillRect(c.x + 36, c.y - 4, 13, 4);
-
       ctx.fillRect(c.x + 8, c.y + 32, 13, 4);
-
       ctx.fillRect(c.x + 36, c.y + 32, 13, 4);
-
       ctx.restore();
-
     });
 
-
-
     if (winner) {
-
       ctx.fillStyle = 'rgba(15,23,42,0.88)';
-
       ctx.fillRect(150, 180, 500, 140);
-
       ctx.fillStyle = '#fbbf24';
-
       ctx.font = 'bold 26px sans-serif';
-
       ctx.fillText(`🏆 ${winner} KAZANDI!`, 198, 240);
-
       ctx.fillStyle = '#fff';
-
       ctx.font = '15px sans-serif';
-
       ctx.fillText('Yeniden yarışmak için R veya 5 tuşuna bas', 248, 285);
-
     }
-
-
 
     gameLoopId = requestAnimationFrame(update);
-
   }
 
-
-
   currentGameInstance = {
-
     onKeyDown: (k) => {
-
       if (k === 'w' || k === '1') boostCar(0);
-
       if (k === 'arrowup' || k === '9') boostCar(1);
-
       if (k === 'i' || k === '7') boostCar(2);
-
       if (winner && (k === 'r' || k === '5')) {
-
-        cars.forEach(c => { c.x = 60; c.laps = 0; });
-
+        cars.forEach(c => { c.x = 60; c.vx = 0; c.laps = 0; });
         winner = null;
-
       }
-
     }
-
   };
-
   update();
-
 }
 
-
-
-// 9. DİNOZOR KOŞUSU
-
+// 9. DİNOZOR KOŞUSU (Sesler + Gelişmiş Dinozor/Kaktüs + İkili Yan Yana Kaktüs + 10K Son)
 function initDinoGame(canvas, vCtrl) {
-
   canvas.style.display = 'block';
-
   const ctx = canvas.getContext('2d');
-
   setupMobileButtons(vCtrl, [{ label: 'ZIPLA 🦖', key: ' ', side: 'right' }]);
 
-
-
-  let dino = { x: 80, y: 360, w: 40, h: 45, vy: 0, grounded: true };
-
+  let dino = { x: 80, y: 360, w: 42, h: 45, vy: 0, grounded: true, runLeg: 0 };
   let obstacles = [];
-
   let score = 0;
-
-  let speed = 6;
-
+  let lastMilestone = 0;
+  let speed = 6.2;
   let gameOver = false;
-
+  let won10k = false;
   let spawnTimer = 0;
 
-
-
   function jump() {
-
-    if (gameOver) {
-
+    if (gameOver || won10k) {
       dino.y = 360; dino.vy = 0; dino.grounded = true;
-
-      obstacles = []; score = 0; speed = 6; gameOver = false;
-
+      obstacles = []; score = 0; lastMilestone = 0; speed = 6.2;
+      gameOver = false; won10k = false;
       return;
-
     }
-
     if (dino.grounded) {
-
       dino.vy = -13.5;
-
       dino.grounded = false;
-
+      playSoundEffect('jump');
     }
-
   }
-
-
 
   function update() {
-
     ctx.clearRect(0, 0, 800, 500);
 
-
-
     let sky = ctx.createLinearGradient(0, 0, 0, 405);
-
     sky.addColorStop(0, '#38bdf8');
-
     sky.addColorStop(0.6, '#fde68a');
-
     sky.addColorStop(1, '#fdba74');
-
     ctx.fillStyle = sky;
-
     ctx.fillRect(0, 0, 800, 405);
 
-
-
     ctx.fillStyle = '#fb923c';
-
     ctx.beginPath(); ctx.arc(680, 85, 38, 0, Math.PI*2); ctx.fill();
 
-
-
-    ctx.fillStyle = 'rgba(217, 119, 6, 0.35)';
-
-    ctx.beginPath(); ctx.moveTo(0, 405); ctx.quadraticCurveTo(220, 290, 450, 405); ctx.fill();
-
-    ctx.beginPath(); ctx.moveTo(380, 405); ctx.quadraticCurveTo(620, 310, 800, 405); ctx.fill();
-
-
-
     let groundGrad = ctx.createLinearGradient(0, 405, 0, 500);
-
     groundGrad.addColorStop(0, '#d97706');
-
     groundGrad.addColorStop(1, '#92400e');
-
     ctx.fillStyle = groundGrad;
-
     ctx.fillRect(0, 405, 800, 95);
 
+    if (!gameOver && !won10k) {
+      score += 1.4;
+      dino.runLeg += 0.28;
+      speed = 6.2 + Math.min(6.5, Math.floor(score / 800) * 0.6);
 
+      let milestone = Math.floor(score / 1000) * 1000;
+      if (milestone > 0 && milestone > lastMilestone && milestone < 10000) {
+        lastMilestone = milestone;
+        playSoundEffect('milestone');
+      }
 
-    if (!gameOver) {
-
-      score += 0.15;
-
-      speed = 6 + Math.floor(score / 100) * 0.5;
-
-
+      if (score >= 10000) {
+        score = 10000;
+        won10k = true;
+        playSoundEffect('win10k');
+      }
 
       dino.y += dino.vy;
-
       dino.vy += 0.65;
-
       if (dino.y >= 360) {
-
         dino.y = 360;
-
         dino.vy = 0;
-
         dino.grounded = true;
-
       }
-
-
 
       spawnTimer++;
-
-      if (spawnTimer > 70 + Math.random() * 40) {
-
+      if (spawnTimer > 68 + Math.random() * 36) {
+        const isDouble = Math.random() < 0.35;
         obstacles.push({ x: 820, y: 365, w: 26, h: 40 });
-
+        if (isDouble) {
+          obstacles.push({ x: 848, y: 372, w: 24, h: 33 });
+        }
         spawnTimer = 0;
-
       }
-
-
 
       for (let i = obstacles.length - 1; i >= 0; i--) {
-
         let o = obstacles[i];
-
         o.x -= speed;
 
+        // Gelişmiş kaktüs çizimi
         ctx.save();
-
-        ctx.shadowColor = 'rgba(0,0,0,0.35)';
-
-        ctx.shadowBlur = 6;
-
         ctx.fillStyle = '#15803d';
-
         ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 6); ctx.fill();
-
-        ctx.beginPath(); ctx.roundRect(o.x - 9, o.y + 10, 9, 14, 4); ctx.fill();
-
-        ctx.beginPath(); ctx.roundRect(o.x + o.w, o.y + 5, 9, 14, 4); ctx.fill();
-
+        ctx.strokeStyle = '#14532d';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#16a34a';
+        ctx.beginPath(); ctx.roundRect(o.x - 8, o.y + 10, 8, 12, 3); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(o.x + o.w, o.y + 6, 8, 12, 3); ctx.fill();
         ctx.restore();
 
-
-
         if (dino.x < o.x + o.w - 6 && dino.x + dino.w > o.x + 6 && dino.y + dino.h > o.y + 6) {
-
           gameOver = true;
-
+          playSoundEffect('hit');
         }
-
-        if (o.x < -40) obstacles.splice(i, 1);
-
+        if (o.x < -50) obstacles.splice(i, 1);
       }
-
     }
 
-
-
+    // Gelişmiş Dinozor çizimi
     ctx.save();
+    ctx.fillStyle = '#0f172a';
+    let legOffset = dino.grounded ? Math.sin(dino.runLeg) * 5 : 0;
+    ctx.fillRect(dino.x + 8, dino.y + 36, 8, 9 + legOffset);
+    ctx.fillRect(dino.x + 24, dino.y + 36, 8, 9 - legOffset);
 
-    ctx.shadowColor = 'rgba(0,0,0,0.4)';
-
-    ctx.shadowBlur = 8;
-
-    ctx.fillStyle = '#1e293b';
-
-    ctx.beginPath(); ctx.roundRect(dino.x, dino.y, dino.w, dino.h, 8); ctx.fill();
-
-    ctx.beginPath(); ctx.roundRect(dino.x + 14, dino.y - 16, 32, 20, 6); ctx.fill();
-
-    ctx.fillStyle = '#fff';
-
-    ctx.fillRect(dino.x + 32, dino.y - 12, 5, 5);
-
+    ctx.beginPath(); ctx.roundRect(dino.x, dino.y, dino.w, dino.h - 6, 8); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(dino.x + 14, dino.y - 18, 34, 22, 7); ctx.fill();
+    // Kuyruk
+    ctx.beginPath(); ctx.moveTo(dino.x, dino.y + 14); ctx.lineTo(dino.x - 14, dino.y + 4); ctx.lineTo(dino.x, dino.y + 26); ctx.fill();
+    // Göz
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(dino.x + 33, dino.y - 14, 6, 6);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(dino.x + 35, dino.y - 12, 3, 3);
     ctx.restore();
 
-
-
     ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(`SKOR: ${Math.floor(score)} / 10000`, 535, 42);
 
-    ctx.font = 'bold 22px monospace';
-
-    ctx.fillText(`SKOR: ${Math.floor(score)}`, 615, 45);
-
-
-
-    if (gameOver) {
-
-      ctx.fillStyle = 'rgba(15,23,42,0.85)';
-
-      ctx.fillRect(200, 170, 400, 130);
-
-      ctx.fillStyle = '#f87171';
-
+    if (won10k) {
+      ctx.fillStyle = 'rgba(15,23,42,0.9)';
+      ctx.fillRect(140, 150, 520, 175);
+      ctx.fillStyle = '#34d399';
       ctx.font = 'bold 28px sans-serif';
-
-      ctx.fillText('OYUN BİTTİ!', 310, 225);
-
+      ctx.fillText('🏆 10.000 PUANA ULAŞTIN! FİNAL!', 182, 208);
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '16px sans-serif';
+      ctx.fillText('Efsane Dinozor koşusunu başarıyla tamamladın!', 212, 246);
       ctx.fillStyle = '#fff';
-
+      ctx.font = '14px sans-serif';
+      ctx.fillText('Yeni koşu için Zıpla veya R tuşuna bas', 272, 288);
+    } else if (gameOver) {
+      ctx.fillStyle = 'rgba(15,23,42,0.86)';
+      ctx.fillRect(200, 170, 400, 130);
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('OYUN BİTTİ!', 310, 225);
+      ctx.fillStyle = '#fff';
       ctx.font = '15px sans-serif';
-
       ctx.fillText('Tekrar başlamak için Zıpla tuşuna bas', 268, 265);
-
     }
-
-
 
     gameLoopId = requestAnimationFrame(update);
-
   }
 
-
-
   currentGameInstance = {
-
     onKeyDown: (k) => {
-
-      if ([' ', 'arrowup', 'w', '1', '2', '5'].includes(k)) jump();
-
+      if ([' ', 'arrowup', 'w', '1', '2', '5', 'r'].includes(k)) jump();
     }
-
   };
-
   update();
-
 }
 
-
-
-// 10. YEŞİL IŞIK KIRMIZI IŞIK
-
+// 10. YEŞİL IŞIK KIRMIZI IŞIK (Daha gerçekçi karakterler ve bebek çizimi)
 function initSquidGame(canvas, vCtrl) {
-
   canvas.style.display = 'block';
-
   const ctx = canvas.getContext('2d');
-
   setupMobileButtons(vCtrl, [
-
     { label: 'P1 İlerle', key: '1', side: 'left' },
-
     { label: 'P2 İlerle', key: '9', side: 'right' },
-
     { label: 'P3 İlerle', key: '7', side: 'right' }
-
   ]);
 
-
-
   let light = 'GREEN';
-
   let lightTimer = 0;
-
   let nextSwitch = 140;
-
   let winner = null;
 
-
-
   let participants = [
-
-    { name: '1. Oyuncu', x: 50, y: 120, color: '#ef4444', isPlayer: true, alive: true, keyPC: 'w', keyTV: '1', num: '001' },
-
-    { name: '2. Oyuncu', x: 50, y: 220, color: '#3b82f6', isPlayer: true, alive: true, keyPC: 'arrowup', keyTV: '9', num: '067' },
-
-    { name: '3. Oyuncu', x: 50, y: 320, color: '#f59e0b', isPlayer: true, alive: true, keyPC: 'i', keyTV: '7', num: '456' },
-
-    { name: 'Bot A', x: 50, y: 165, color: '#10b981', isPlayer: false, alive: true, num: '199' },
-
-    { name: 'Bot B', x: 50, y: 265, color: '#10b981', isPlayer: false, alive: true, num: '218' },
-
-    { name: 'Bot C', x: 50, y: 365, color: '#10b981', isPlayer: false, alive: true, num: '101' },
-
-    { name: 'Bot D', x: 50, y: 410, color: '#10b981', isPlayer: false, alive: true, num: '240' }
-
+    { name: '1. Oyuncu', x: 50, y: 120, color: '#ef4444', isPlayer: true, alive: true, keyPC: 'w', keyTV: '1', num: '001', step: 0 },
+    { name: '2. Oyuncu', x: 50, y: 220, color: '#3b82f6', isPlayer: true, alive: true, keyPC: 'arrowup', keyTV: '9', num: '067', step: 0 },
+    { name: '3. Oyuncu', x: 50, y: 320, color: '#f59e0b', isPlayer: true, alive: true, keyPC: 'i', keyTV: '7', num: '456', step: 0 },
+    { name: 'Bot A', x: 50, y: 168, color: '#10b981', isPlayer: false, alive: true, num: '199', step: 0 },
+    { name: 'Bot B', x: 50, y: 268, color: '#10b981', isPlayer: false, alive: true, num: '218', step: 0 },
+    { name: 'Bot C', x: 50, y: 368, color: '#10b981', isPlayer: false, alive: true, num: '101', step: 0 },
+    { name: 'Bot D', x: 50, y: 416, color: '#10b981', isPlayer: false, alive: true, num: '240', step: 0 }
   ];
-
-
 
   const finishX = 690;
 
-
-
   function movePlayer(idx) {
-
     let p = participants[idx];
-
     if (!p.alive || winner) return;
-
     if (light === 'RED') {
-
       p.alive = false;
-
+      playSoundEffect('hit');
     } else {
-
       p.x += 12;
-
-      if (p.x >= finishX) winner = p.name + ` (${p.num})`;
-
+      p.step += 0.45;
+      if (p.x >= finishX) {
+        winner = p.name + ` (${p.num})`;
+        playSoundEffect('win10k');
+      }
     }
-
   }
-
-
 
   function update() {
-
     ctx.clearRect(0, 0, 800, 500);
 
-
-
     let sandGrad = ctx.createLinearGradient(0, 80, 0, 500);
-
     sandGrad.addColorStop(0, '#fde68a');
-
     sandGrad.addColorStop(1, '#f59e0b');
-
     ctx.fillStyle = sandGrad;
-
     ctx.fillRect(0, 80, 800, 420);
 
-
-
     ctx.fillStyle = '#0f172a';
-
     ctx.fillRect(0, 0, 800, 80);
 
-
-
     ctx.fillStyle = '#ef4444';
-
     ctx.fillRect(finishX, 80, 8, 420);
 
-
-
     lightTimer++;
-
     if (lightTimer >= nextSwitch) {
-
       lightTimer = 0;
-
       if (light === 'GREEN') {
-
         light = 'YELLOW';
-
         nextSwitch = 45;
-
       } else if (light === 'YELLOW') {
-
         light = 'RED';
-
         nextSwitch = 110 + Math.random() * 60;
-
       } else {
-
         light = 'GREEN';
-
         nextSwitch = 120 + Math.random() * 80;
-
       }
-
     }
 
-
-
     ctx.save();
-
     ctx.fillStyle = light === 'GREEN' ? '#10b981' : (light === 'YELLOW' ? '#fbbf24' : '#ef4444');
-
     ctx.shadowColor = ctx.fillStyle;
-
     ctx.shadowBlur = 18;
-
     ctx.beginPath(); ctx.arc(400, 40, 24, 0, Math.PI*2); ctx.fill();
-
     ctx.restore();
-
-
 
     ctx.fillStyle = '#fff';
-
     ctx.font = 'bold 18px sans-serif';
-
     ctx.fillText(light === 'GREEN' ? 'YEŞİL IŞIK (KOŞ!)' : (light === 'YELLOW' ? 'DİKKAT!' : 'KIRMIZI IŞIK (DUR!)'), 438, 46);
 
-
-
+    // Daha gerçekçi bebek çizimi
     ctx.save();
-
-    ctx.shadowColor = 'rgba(0,0,0,0.45)';
-
-    ctx.shadowBlur = 10;
-
-    ctx.fillStyle = '#f472b6';
-
-    ctx.beginPath(); ctx.roundRect(734, 220, 42, 72, 8); ctx.fill();
-
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath(); ctx.roundRect(736, 224, 38, 66, 8); ctx.fill();
+    ctx.fillStyle = '#f97316';
+    ctx.fillRect(736, 224, 38, 18);
     ctx.fillStyle = '#fed7aa';
-
     ctx.beginPath(); ctx.arc(755, 200, 20, 0, Math.PI*2); ctx.fill();
-
+    // İki örgülü saç
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath(); ctx.arc(734, 198, 6, 0, Math.PI*2); ctx.arc(776, 198, 6, 0, Math.PI*2); ctx.fill();
     if (light === 'RED') {
-
       ctx.fillStyle = '#ff0000';
-
-      ctx.fillRect(743, 195, 6, 6);
-
-      ctx.fillRect(755, 195, 6, 6);
-
+      ctx.beginPath(); ctx.arc(746, 198, 4.5, 0, Math.PI*2); ctx.arc(764, 198, 4.5, 0, Math.PI*2); ctx.fill();
     } else {
-
-      ctx.fillStyle = '#090d16';
-
+      ctx.fillStyle = '#1e293b';
       ctx.beginPath(); ctx.arc(755, 200, 20, 0, Math.PI*2); ctx.fill();
-
     }
-
     ctx.restore();
 
-
-
     participants.forEach((p) => {
-
       if (!p.isPlayer && p.alive && !winner) {
-
-        if (light === 'GREEN' && Math.random() < 0.25) p.x += 4;
-
-        if (light === 'RED' && Math.random() < 0.015) p.alive = false;
-
-        if (p.x >= finishX) winner = p.name + ` (${p.num})`;
-
+        if (light === 'GREEN' && Math.random() < 0.25) { p.x += 4; p.step += 0.3; }
+        if (light === 'RED' && Math.random() < 0.015) { p.alive = false; }
+        if (p.x >= finishX) { winner = p.name + ` (${p.num})`; }
       }
 
+      if (p.alive) {
+        let swing = Math.sin(p.step) * 5;
+        ctx.save();
+        // Bacaklar
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(p.x + 9, p.y + 28); ctx.lineTo(p.x + 9 + swing, p.y + 38);
+        ctx.moveTo(p.x + 17, p.y + 28); ctx.lineTo(p.x + 17 - swing, p.y + 38);
+        ctx.stroke();
 
+        // Eşofman gövde ve kollar
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.roundRect(p.x + 4, p.y + 6, 18, 22, 5); ctx.fill();
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(p.x + 13, p.y + 12); ctx.lineTo(p.x + 22, p.y + 20 - swing * 0.5);
+        ctx.stroke();
 
-      ctx.save();
-
-      ctx.shadowColor = 'rgba(0,0,0,0.35)';
-
-      ctx.shadowBlur = 5;
-
-      ctx.fillStyle = p.alive ? p.color : '#64748b';
-
-      ctx.beginPath(); ctx.roundRect(p.x, p.y, 26, 32, 5); ctx.fill();
-
-      ctx.fillStyle = '#fed7aa';
-
-      ctx.beginPath(); ctx.arc(p.x + 13, p.y - 6, 8, 0, Math.PI*2); ctx.fill();
-
-      ctx.restore();
-
-
-
-      ctx.fillStyle = '#fff';
-
-      ctx.font = 'bold 10px sans-serif';
-
-      ctx.fillText(p.num, p.x + 4, p.y + 18);
-
-      if (p.isPlayer) {
-
+        // Baş ve saç
+        ctx.fillStyle = '#fed7aa';
+        ctx.beginPath(); ctx.arc(p.x + 13, p.y - 4, 8, 0, Math.PI*2); ctx.fill();
         ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(p.x + 13, p.y - 7, 8, Math.PI, Math.PI*2); ctx.fill();
+        ctx.restore();
 
-        ctx.font = 'bold 12px sans-serif';
-
-        let keyHint = selectedPlatform === 'tv' ? p.keyTV : `${p.keyPC.toUpperCase()}/${p.keyTV}`;
-
-        ctx.fillText(`${p.name} [${keyHint}]`, p.x - 15, p.y - 18);
-
-      }
-
-      if (!p.alive) {
-
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillText(p.num, p.x + 5, p.y + 20);
+        if (p.isPlayer) {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 12px sans-serif';
+          let keyHint = selectedPlatform === 'tv' ? p.keyTV : `${p.keyPC.toUpperCase()}/${p.keyTV}`;
+          ctx.fillText(`${p.name} [${keyHint}]`, p.x - 15, p.y - 18);
+        }
+      } else {
         ctx.fillStyle = '#dc2626';
-
-        ctx.font = 'bold 15px sans-serif';
-
+        ctx.font = 'bold 14px sans-serif';
         ctx.fillText('❌ ELENDİ', p.x - 10, p.y + 20);
-
       }
-
     });
 
-
-
     if (!winner && participants.filter(p => p.isPlayer && p.alive).length === 0) {
-
       winner = "TÜM OYUNCULAR ELENDİ! Kazanan Yok";
-
     }
-
-
 
     if (winner) {
-
       ctx.fillStyle = 'rgba(15,23,42,0.88)';
-
       ctx.fillRect(150, 180, 500, 140);
-
       ctx.fillStyle = '#34d399';
-
       ctx.font = 'bold 22px sans-serif';
-
       ctx.fillText(`🏆 ${winner}`, 180, 235);
-
       ctx.fillStyle = '#fff';
-
       ctx.font = '15px sans-serif';
-
       ctx.fillText('Yeniden oynamak için R veya 5 tuşuna bas', 248, 280);
-
     }
-
-
 
     gameLoopId = requestAnimationFrame(update);
-
   }
 
-
-
   currentGameInstance = {
-
     onKeyDown: (k) => {
-
       if (k === 'w' || k === '1') movePlayer(0);
-
       if (k === 'arrowup' || k === '9') movePlayer(1);
-
       if (k === 'i' || k === '7') movePlayer(2);
-
       if (winner && (k === 'r' || k === '5')) {
-
-        participants.forEach(p => { p.x = 50; p.alive = true; });
-
+        participants.forEach(p => { p.x = 50; p.alive = true; p.step = 0; });
         winner = null; light = 'GREEN'; lightTimer = 0;
-
       }
-
     }
-
   };
-
   update();
-
 }
-
 </script>
-
 </body>
-
 </html>
